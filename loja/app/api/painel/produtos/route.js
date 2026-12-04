@@ -79,6 +79,7 @@ export async function POST(request) {
       if (d.categoria !== undefined) p.categoria = CATEGORIAS.includes(d.categoria) ? d.categoria : categoriaPorNome(p.nome);
       if (!p.categoria) p.categoria = categoriaPorNome(p.nome);
       if (d.preco !== undefined) p.preco = Math.round(numero(d.preco, 'preço') * 100) / 100;
+      if (d.custo !== undefined && d.custo !== '') p.custo = Math.round(numero(d.custo, 'custo') * 100) / 100;
       if (d.estoque !== undefined) p.estoque = Math.floor(numero(d.estoque, 'estoque'));
       if (d.somar !== undefined) {
         const s = Math.trunc(Number(d.somar));

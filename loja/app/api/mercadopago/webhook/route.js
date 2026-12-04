@@ -23,6 +23,7 @@ async function tratar(request) {
         pagamentoId: String(pg.id),
         tipo: pg.payment_type_id,
         valor: pg.transaction_amount,
+        taxa: (pg.fee_details || []).reduce((t, f) => t + (Number(f.amount) || 0), 0),
       });
     }
     return ok({ recebido: true });

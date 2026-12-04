@@ -3,6 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { upload } from '@vercel/blob/client';
 import { brl, STATUS, linkWhats, calcularTotais } from '@/lib/regras';
 import { Quantidade } from './Quantidade';
+import { Sacolinhas, Lembretes } from './painel/Sacolinhas';
+import { Financeiro } from './painel/Financeiro';
+import { Dre } from './painel/Dre';
+import { totaisTopo, clientes, concluido, pecas } from './painel/comum';
 
 async function api(url, opcoes = {}) {
   const r = await fetch(url, {
@@ -50,41 +54,116 @@ const CORES = { aguardando: '#B26A00', pago: '#1c8a4a', separado: '#1f5fa8', env
 
 export function Painel() {
   const [sessao, setSessao] = useState(null);
-  const [aba, setAba] = useState('pedidos');
+  const [aba, setAba] = useState('sacolinhas');
+  const [sac, setSac] = useState(null);
+  const [produtos, setProdutos] = useState(null);
+  const [pedidos, setPedidos] = useState(null);
+  const [erroDados, setErroDados] = useState('');
 
   const verSessao = useCallback(() => api('/api/painel/sessao').then(setSessao).catch(() => setSessao({ erro: true })), []);
   useEffect(() => {
     verSessao();
   }, [verSessao]);
 
+  const carregar = useCallback(async () => {
+    try {
+      const [s, p] = await Promise.all([api('/api/painel/sacolinhas'), api('/api/painel/produtos')]);
+      setSac(s);
+      setProdutos(p.produtos);
+      setErroDados('');
+    } catch (e) {
+      setErroDados(e.message);
+    }
+  }, []);
+  const carregarPedidos = useCallback(() => api('/api/painel/pedidos').then((d) => setPedidos(d.pedidos)).catch(() => {}), []);
+  useEffect(() => {
+    if (!sessao?.logado) return;
+    carregar();
+    carregarPedidos();
+    const t = setInterval(() => document.visibilityState === 'visible' && carregar(), 30000);
+    return () => clearInterval(t);
+  }, [sessao?.logado, carregar, carregarPedidos]);
+
+  // Ações das sacolinhas: o servidor devolve as sacolinhas atualizadas; o estoque é relido em seguida.
+  const agir = useCallback(async (payload) => {
+    const s = await api('/api/painel/sacolinhas', { method: 'POST', body: payload });
+    setSac(s);
+    api('/api/painel/produtos').then((p) => setProdutos(p.produtos)).catch(() => {});
+    return s;
+  }, []);
+
   if (!sessao) return <p style={estilo.pagina}>Carregando…</p>;
   if (!sessao.logado) return <Entrar criar={!sessao.senhaCriada} pronto={verSessao} />;
 
+  const tot = sac && produtos ? totaisTopo(sac, produtos) : null;
+  const cls = sac ? clientes(sac.vendas) : [];
+  const nSac = cls.filter((c) => c.itens.some((v) => !concluido(v))).length;
+  const nLem = cls.filter((c) => c.itens.some((v) => !v.pago || !v.entregue)).length;
+  const abas = [
+    ['sacolinhas', 'Sacolinhas', nSac],
+    ['lembretes', 'Lembretes', nLem],
+    ['estoque', 'Estoque'],
+    ['fora', 'Fora de estoque'],
+    ['pedidos', 'Pedidos do site'],
+    ['financeiro', 'Financeiro'],
+    ['dre', 'DRE'],
+    ['venda', 'Link de pagamento'],
+    ['config', 'Mercado Pago'],
+  ];
+
   return (
-    <div style={estilo.pagina}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-        <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <img src="/logo.svg" alt="" width={40} height={40} style={{ borderRadius: 8 }} />
-          <strong className="marca" style={{ fontSize: 22, color: '#A3215F', fontWeight: 400 }}>Painel Modas Escobar</strong>
-        </a>
-        <button className="link-mini" onClick={() => api('/api/painel/sessao', { method: 'DELETE' }).then(verSessao)}>Sair</button>
-      </div>
-      <nav style={estilo.abas}>
-        {[
-          ['pedidos', 'Pedidos'],
-          ['estoque', 'Estoque'],
-          ['fora', 'Fora de estoque'],
-          ['venda', 'Venda no WhatsApp'],
-          ['config', 'Mercado Pago'],
-        ].map(([k, t]) => (
-          <button key={k} style={estilo.aba(aba === k)} onClick={() => setAba(k)}>{t}</button>
-        ))}
-      </nav>
-      {aba === 'pedidos' && <Pedidos />}
-      {aba === 'estoque' && <Estoque key="estoque" />}
-      {aba === 'fora' && <Estoque key="fora" modo="fora" />}
-      {aba === 'venda' && <Venda />}
-      {aba === 'config' && <Config />}
+    <div style={{ background: '#fff', minHeight: '100vh' }}>
+      <header style={{ background: '#6E1340', color: '#fff' }}>
+        <div style={{ ...estilo.pagina, paddingBottom: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+            <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#fff' }}>
+              <img src="/logo.svg" alt="" width={44} height={44} style={{ borderRadius: 10, border: '2px solid #fff' }} />
+              <strong className="marca" style={{ fontSize: 24, fontWeight: 400 }}>Painel Modas Escobar</strong>
+            </a>
+            <span style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+              <a href="/" style={{ color: '#fff', fontSize: 14, fontWeight: 600 }}>Ver loja</a>
+              <button className="link-mini" style={{ color: '#F7BCD6' }} onClick={() => api('/api/painel/sessao', { method: 'DELETE' }).then(verSessao)}>Sair</button>
+            </span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, padding: '18px 0 14px', borderBottom: '1px dashed rgba(255,255,255,.35)' }}>
+            {[
+              ['Em estoque', tot ? pecas(tot.estoque) : '–'],
+              ['A receber', tot ? brl(tot.receber) : '–'],
+              ['A entregar', tot ? pecas(tot.entregar) : '–'],
+            ].map(([r, v]) => (
+              <div key={r}>
+                <strong style={{ display: 'block', fontSize: 'clamp(18px, 4vw, 28px)' }}>{v}</strong>
+                <span style={{ fontSize: 13, opacity: 0.85 }}>{r}</span>
+              </div>
+            ))}
+          </div>
+          <nav style={{ display: 'flex', gap: 4, overflowX: 'auto' }}>
+            {abas.map(([k, t, n]) => (
+              <button
+                key={k}
+                onClick={() => setAba(k)}
+                style={{ border: 0, background: 'none', color: '#fff', opacity: aba === k ? 1 : 0.75, padding: '12px 12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', borderBottom: aba === k ? '3px solid #fff' : '3px solid transparent', fontSize: 15 }}
+              >
+                {t}
+                {n ? <span style={{ marginLeft: 6, background: '#fff', color: '#6E1340', borderRadius: 999, padding: '1px 7px', fontSize: 12 }}>{n}</span> : null}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main style={{ ...estilo.pagina, paddingTop: 18 }}>
+        {erroDados && <span className="aviso aviso-erro">{erroDados}</span>}
+        {['sacolinhas', 'lembretes', 'financeiro', 'dre'].includes(aba) && !sac && !erroDados && <p>Carregando…</p>}
+        {aba === 'sacolinhas' && sac && <Sacolinhas sac={sac} produtos={produtos} agir={agir} />}
+        {aba === 'lembretes' && sac && <Lembretes sac={sac} agir={agir} />}
+        {aba === 'financeiro' && sac && <Financeiro sac={sac} />}
+        {aba === 'dre' && sac && <Dre sac={sac} pedidos={pedidos} produtos={produtos} agir={agir} />}
+        {aba === 'pedidos' && <Pedidos />}
+        {aba === 'estoque' && <Estoque key="estoque" />}
+        {aba === 'fora' && <Estoque key="fora" modo="fora" />}
+        {aba === 'venda' && <Venda />}
+        {aba === 'config' && <Config />}
+      </main>
     </div>
   );
 }
@@ -319,7 +398,7 @@ function nomeArquivo(nome, ext) {
 }
 
 function Editor({ inicial, categorias, fechar, salvo }) {
-  const [p, setP] = useState(() => ({ ...inicial, preco: String(inicial.preco ?? ''), estoque: String(inicial.estoque ?? '') }));
+  const [p, setP] = useState(() => ({ ...inicial, preco: String(inicial.preco ?? ''), estoque: String(inicial.estoque ?? ''), custo: inicial.custo ? String(inicial.custo).replace('.', ',') : '' }));
   const [fotos, setFotos] = useState(() => (inicial.fotos || []).map((f, i) => ({ caminho: f, url: inicial.fotosUrl?.[i] })));
   const [video, setVideo] = useState(() => (inicial.video ? { caminho: inicial.video, url: inicial.videoUrl } : null));
   const [entrada, setEntrada] = useState('');
@@ -376,6 +455,7 @@ function Editor({ inicial, categorias, fechar, salvo }) {
         categoria: p.categoria,
         preco: p.preco,
         estoque: p.estoque,
+        custo: p.custo,
         ativo: p.ativo,
         fotos: fotos.map((f) => f.caminho),
         video: video?.caminho || '',
@@ -432,6 +512,7 @@ function Editor({ inicial, categorias, fechar, salvo }) {
             <label>Preço por peça (R$)<input inputMode="decimal" {...campo('preco')} required /></label>
             <label>Quantidade em estoque<input inputMode="numeric" {...campo('estoque')} required /></label>
           </div>
+          <label>Custo por peça (R$), para o DRE<input inputMode="decimal" {...campo('custo')} placeholder="Quanto você pagou em cada peça" /></label>
           {!p.novo && (
             <label>
               Chegou mercadoria? Some aqui (use − para tirar)

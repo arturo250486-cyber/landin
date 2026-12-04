@@ -137,7 +137,7 @@ export async function reservar(pedidoId, itens, ate, { soDoSite = false } = {}) 
       }
       const livre = p.estoque - (reservado[p.id] || 0);
       if (i.qtd > livre) faltas.push(`${p.nome}: só ${Math.max(0, livre)} disponíveis`);
-      precos[p.id] = { nome: p.nome, preco: p.preco, variacao: p.variacao || '' };
+      precos[p.id] = { nome: p.nome, preco: p.preco, variacao: p.variacao || '', custo: p.custo || 0 };
     }
     if (faltas.length) throw new ErroLoja(faltas.join('. ') + '.', 409);
     doc.reservas[pedidoId] = { itens: itens.map((i) => ({ id: i.id, qtd: i.qtd })), ate };

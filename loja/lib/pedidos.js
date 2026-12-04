@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { lerJSON, gravarJSON, mudarJSON, listarCaminhos, ErroLoja } from './dados';
 import { reservar, liberarReserva, darBaixa, estornar } from './estoque';
 import { criarLinkPagamento, pagamentoAprovadoDoPedido } from './mercadopago';
+import { adicionarPedidoPago, lerSacolinhas, tirarPedido } from './sacolinhas';
 import { calcularTotais, PEDIDO_MINIMO, RESERVA_SITE_MIN, arred } from './regras';
 
 const PASTA = 'dados/pedidos/';
@@ -115,7 +116,7 @@ export async function confirmarPagamento(id, info = {}) {
   if (!pedido) throw new ErroLoja('Pedido não encontrado.', 404);
   if (['pago', 'separado', 'enviado'].includes(pedido.status)) return pedido;
   await darBaixa(id, pedido.itens);
-  return mudarPedido(id, (p) => {
+  const pago = await mudarPedido(id, (p) => {
     if (['pago', 'separado', 'enviado'].includes(p.status)) return undefined;
     p.status = 'pago';
     p.pagoEm = Date.now();
@@ -124,6 +125,9 @@ export async function confirmarPagamento(id, info = {}) {
     p.historico = [...(p.historico || []), { em: Date.now(), status: 'pago' }];
     return p;
   });
+  // Pago: entra na sacolinha da cliente, marcado como pago.
+  await adicionarPedidoPago(pago).catch((e) => console.error('Sacolinha do pedido', e));
+  return pago;
 }
 
 // Quando a cliente volta do Mercado Pago: confere se o pagamento já foi aprovado.
@@ -137,6 +141,7 @@ export async function conferirPagamento(pedido) {
         pagamentoId: String(pg.id),
         tipo: pg.payment_type_id,
         valor: pg.transaction_amount,
+        taxa: (pg.fee_details || []).reduce((t, f) => t + (Number(f.amount) || 0), 0),
       });
     }
   } catch (e) {
@@ -151,7 +156,13 @@ export async function mudarStatus(id, novo) {
   if (novo === 'pago') return confirmarPagamento(id, { forma: 'manual' });
   if (novo === 'cancelado') {
     if (pedido.status === 'aguardando') await liberarReserva(id);
-    if (['pago', 'separado', 'enviado'].includes(pedido.status)) await estornar(id, pedido.itens);
+    if (['pago', 'separado', 'enviado'].includes(pedido.status)) {
+      // Devolve só o que ainda está na sacolinha (peça cancelada lá já voltou para o estoque).
+      const sac = await lerSacolinhas();
+      const restantes = sac.vendas.filter((v) => v.pedidoId === id).map((v) => ({ id: v.produtoId, qtd: v.qtd }));
+      await estornar(id, restantes);
+      await tirarPedido(id);
+    }
   }
   if (!['separado', 'enviado', 'cancelado'].includes(novo)) throw new ErroLoja('Situação inválida.');
   return mudarPedido(id, (p) => {
