@@ -62,13 +62,18 @@ export function reservadoPor(doc) {
   return mapa;
 }
 
+// Categoria escolhida no painel; "Outros" ou vazia é recalculada pelo nome.
+export function categoriaDe(p) {
+  return p.categoria && p.categoria !== 'Outros' ? p.categoria : categoriaPorNome(p.nome);
+}
+
 export function produtoPublico(p, reservado = {}) {
   return {
     id: p.id,
     nome: p.nome,
     descricao: p.descricao || '',
     variacao: p.variacao || '',
-    categoria: p.categoria,
+    categoria: categoriaDe(p),
     preco: p.preco,
     disponivel: Math.max(0, p.estoque - (reservado[p.id] || 0)),
     fotos: (p.fotos || []).map(urlMidia),

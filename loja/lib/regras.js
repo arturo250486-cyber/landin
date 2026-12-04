@@ -36,7 +36,7 @@ export function categoriaPorNome(nome = '') {
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
   if (n.includes('conjunto')) return 'Conjuntos';
-  if (n.includes('macac')) return 'Macacões e macaquinhos';
+  if (n.includes('macac') || n.includes('macaq')) return 'Macacões e macaquinhos';
   if (n.includes('vestido')) return 'Vestidos';
   if (n.includes('croped') || n.includes('cropped')) return 'Croped';
   if (n.includes('blusa') || n.includes('camisa') || n.includes('regata')) return 'Blusas e camisas';
