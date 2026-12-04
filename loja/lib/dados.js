@@ -1,6 +1,6 @@
 // Guarda os dados da loja (estoque, pedidos, senha) como arquivos JSON privados no Vercel Blob.
 // Cada gravação usa a "etag" do arquivo: se outra pessoa gravou no meio, a gravação é refeita.
-import { get, put, list, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, head, put, list, BlobPreconditionFailedError, BlobNotFoundError } from '@vercel/blob';
 
 export class ErroLoja extends Error {
   constructor(mensagem, status = 400) {
@@ -10,10 +10,20 @@ export class ErroLoja extends Error {
 }
 
 export async function lerJSON(caminho) {
+  // A etag vem do head() (a forma exata que o armazenamento usa para comparar);
+  // a do download pode vir alterada pela compressão. O head vem ANTES da leitura:
+  // se o arquivo mudar no meio, a gravação com essa etag falha e é refeita.
+  let etag;
+  try {
+    etag = (await head(caminho)).etag;
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return null;
+    throw e;
+  }
   const res = await get(caminho, { access: 'private', useCache: false });
   if (!res || res.statusCode !== 200) return null;
   const texto = await new Response(res.stream).text();
-  return { data: JSON.parse(texto), etag: res.blob.etag };
+  return { data: JSON.parse(texto), etag };
 }
 
 export async function gravarJSON(caminho, data, etag) {
@@ -44,6 +54,7 @@ export async function mudarJSON(caminho, inicial, mudar) {
       const conflito =
         e instanceof BlobPreconditionFailedError || /exist|precondition/i.test(String(e?.message || ''));
       if (!conflito) throw e;
+      console.warn(`Conflito ao gravar ${caminho} (tentativa ${tentativa + 1}):`, e?.message);
       await new Promise((r) => setTimeout(r, 80 + Math.random() * 220));
     }
   }
