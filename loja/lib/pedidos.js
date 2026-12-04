@@ -58,7 +58,7 @@ export async function criarPedido({ cliente, itens, origem = 'site', reservaMs, 
 
   const id = gerarId();
   const ate = Date.now() + (reservaMs || RESERVA_SITE_MIN * 60000);
-  const precos = await reservar(id, lista, ate);
+  const precos = await reservar(id, lista, ate, { soDoSite: origem === 'site' });
   const itensPedido = lista.map((i) => ({ ...i, ...precos[i.id], preco: arred(precos[i.id].preco) }));
   const pedido = {
     id,

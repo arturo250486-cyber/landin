@@ -82,17 +82,23 @@ export function produtoPublico(p, reservado = {}) {
   };
 }
 
+// Só aparece no site a peça marcada para o site, com foto e com peças livres no estoque.
+export function visivelNoSite(p, reservado = {}) {
+  return Boolean(p.ativo && (p.fotos || []).length > 0 && p.estoque - (reservado[p.id] || 0) > 0);
+}
+
 export async function produtosPublicos() {
   const doc = await lerEstoque();
   const reservado = reservadoPor(doc);
   return doc.produtos
-    .filter((p) => p.ativo)
+    .filter((p) => visivelNoSite(p, reservado))
     .map((p) => produtoPublico(p, reservado))
-    .sort((a, b) => (b.fotos.length > 0) - (a.fotos.length > 0) || b.criadoEm - a.criadoEm);
+    .sort((a, b) => b.criadoEm - a.criadoEm);
 }
 
 // Reserva as peças de um pedido. Falha se alguma peça não tiver quantidade livre.
-export async function reservar(pedidoId, itens, ate) {
+// Pedidos do site só aceitam peças que estão à mostra (com foto); o painel aceita qualquer peça.
+export async function reservar(pedidoId, itens, ate, { soDoSite = false } = {}) {
   let precos = {};
   await mudarEstoque((doc) => {
     const reservado = reservadoPor(doc);
@@ -100,7 +106,7 @@ export async function reservar(pedidoId, itens, ate) {
     precos = {};
     for (const i of itens) {
       const p = doc.produtos.find((x) => x.id === i.id);
-      if (!p || !p.ativo) {
+      if (!p || (soDoSite && !(p.ativo && (p.fotos || []).length))) {
         faltas.push(`${i.nome || 'Uma peça'} não está mais disponível`);
         continue;
       }

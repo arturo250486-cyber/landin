@@ -73,6 +73,7 @@ export function Painel() {
         {[
           ['pedidos', 'Pedidos'],
           ['estoque', 'Estoque'],
+          ['fora', 'Fora de estoque'],
           ['venda', 'Venda no WhatsApp'],
           ['config', 'Mercado Pago'],
         ].map(([k, t]) => (
@@ -80,7 +81,8 @@ export function Painel() {
         ))}
       </nav>
       {aba === 'pedidos' && <Pedidos />}
-      {aba === 'estoque' && <Estoque />}
+      {aba === 'estoque' && <Estoque key="estoque" />}
+      {aba === 'fora' && <Estoque key="fora" modo="fora" />}
       {aba === 'venda' && <Venda />}
       {aba === 'config' && <Config />}
     </div>
@@ -200,9 +202,18 @@ function Pedidos() {
 
 /* ---------- Estoque ---------- */
 
-function Estoque() {
+// Por que a peça está ou não está no site.
+function situacaoSite(p) {
+  if (p.noSite) return { texto: 'No site', cor: '#1c8a4a' };
+  if (p.livres <= 0) return { texto: p.reservado ? 'Esgotada (resto reservado)' : 'Esgotada', cor: '#8a1c1c' };
+  if (!p.ativo) return { texto: 'Escondida', cor: '#777' };
+  return { texto: 'Sem foto: fora do site', cor: '#B26A00' };
+}
+
+function Estoque({ modo = 'todos' }) {
   const [dados, setDados] = useState(null);
   const [busca, setBusca] = useState('');
+  const [filtro, setFiltro] = useState(modo === 'fora' ? 'esgotadas' : '');
   const [editando, setEditando] = useState(null);
   const [erro, setErro] = useState('');
   const carregar = useCallback(() => api('/api/painel/produtos').then(setDados).catch((e) => setErro(e.message)), []);
@@ -212,29 +223,58 @@ function Estoque() {
 
   if (erro) return <span className="aviso aviso-erro">{erro}</span>;
   if (!dados) return <p>Carregando estoque…</p>;
+  const todos = dados.produtos;
+  const grupos = {
+    '': todos,
+    nosite: todos.filter((p) => p.noSite),
+    semfoto: todos.filter((p) => p.ativo && p.livres > 0 && !p.fotos.length),
+    esgotadas: todos.filter((p) => p.livres <= 0),
+    escondidas: todos.filter((p) => !p.ativo && p.livres > 0),
+  };
+  const chips =
+    modo === 'fora'
+      ? [['esgotadas', 'Esgotadas'], ['semfoto', 'Com peças, mas sem foto'], ['escondidas', 'Escondidas']]
+      : [['', 'Todas'], ['nosite', 'No site'], ['semfoto', 'Sem foto'], ['esgotadas', 'Esgotadas']];
   const termo = normal(busca);
-  const lista = dados.produtos.filter((p) => !termo || normal(`${p.nome} ${p.descricao} ${p.variacao} ${p.categoria}`).includes(termo));
-  const totalPecas = dados.produtos.reduce((s, p) => s + p.estoque, 0);
-  const semFoto = dados.produtos.filter((p) => p.ativo && !p.fotos.length && p.estoque > 0).length;
+  const lista = grupos[filtro].filter((p) => !termo || normal(`${p.nome} ${p.descricao} ${p.variacao} ${p.categoria}`).includes(termo));
+  const totalPecas = todos.reduce((s, p) => s + Math.max(0, p.estoque), 0);
 
   return (
     <div>
+      {modo === 'fora' && (
+        <p style={{ fontSize: 14, color: '#333', margin: '0 0 12px', lineHeight: 1.6 }}>
+          Peças que não aparecem no site. <b>Esgotadas</b>: sem nenhuma peça livre. Toque numa peça para lançar a reposição ou pôr foto; ela
+          volta para o site sozinha quando tiver foto e peças livres.
+        </p>
+      )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 10 }}>
         <input className="busca" style={{ flex: '1 1 240px', padding: '0 16px' }} placeholder="Buscar peça…" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar peça" />
-        <button className="btn btn-vinho" onClick={() => setEditando({ novo: true, nome: '', descricao: '', variacao: '', categoria: '', preco: '', estoque: '', fotos: [], fotosUrl: [], video: '', videoUrl: '', ativo: true })}>
-          + Nova peça
-        </button>
+        {modo !== 'fora' && (
+          <button className="btn btn-vinho" onClick={() => setEditando({ novo: true, nome: '', descricao: '', variacao: '', categoria: '', preco: '', estoque: '', fotos: [], fotosUrl: [], video: '', videoUrl: '', ativo: true })}>
+            + Nova peça
+          </button>
+        )}
       </div>
-      <p style={{ fontSize: 13, color: '#555', margin: '0 0 8px' }}>
-        {dados.produtos.length} modelos · {totalPecas.toLocaleString('pt-BR')} peças no estoque
-        {semFoto ? ` · ${semFoto} modelos à venda ainda sem foto` : ''}
-      </p>
+      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 10 }}>
+        {chips.map(([k, t]) => (
+          <button key={k} style={estilo.chip(filtro === k)} onClick={() => setFiltro(k)}>
+            {t} ({grupos[k].length})
+          </button>
+        ))}
+      </div>
+      {modo !== 'fora' && (
+        <p style={{ fontSize: 13, color: '#555', margin: '0 0 8px' }}>
+          {todos.length} modelos · {totalPecas.toLocaleString('pt-BR')} peças no estoque · {grupos.nosite.length} modelos no site
+        </p>
+      )}
+      {lista.length === 0 && <div className="vazio-msg">Nenhuma peça aqui.</div>}
       {lista.map((p) => (
         <button key={p.id} onClick={() => setEditando(p)} style={{ ...estilo.linha, width: '100%', background: 'none', border: 0, borderBottom: '1px solid #f0f0f0', textAlign: 'left', cursor: 'pointer', opacity: p.ativo ? 1 : 0.5 }}>
           {p.fotosUrl[0] ? <img src={p.fotosUrl[0]} alt="" style={estilo.mini} /> : <div style={{ ...estilo.mini, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#A3215F' }}>sem foto</div>}
           <span style={{ flex: 1, minWidth: 0 }}>
             <strong style={{ display: 'block' }}>{p.nome}</strong>
-            <span style={{ fontSize: 13, color: '#555' }}>{[p.descricao, p.variacao].filter(Boolean).join(' · ') || p.categoria}{!p.ativo ? ' · escondida do site' : ''}</span>
+            <span style={{ fontSize: 13, color: '#555' }}>{[p.descricao, p.variacao].filter(Boolean).join(' · ') || p.categoria}</span>
+            <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: situacaoSite(p).cor, marginTop: 2 }}>{situacaoSite(p).texto}</span>
           </span>
           <span style={{ textAlign: 'right', fontSize: 14 }}>
             <b>{brl(p.preco)}</b>
@@ -401,7 +441,7 @@ function Editor({ inicial, categorias, fechar, salvo }) {
           {!p.novo && p.reservado > 0 && <span className="aviso">{p.reservado} peças reservadas em pedidos esperando pagamento.</span>}
           <label style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             <input type="checkbox" checked={p.ativo} onChange={(e) => setP({ ...p, ativo: e.target.checked })} style={{ width: 22, height: 22, minHeight: 0 }} />
-            Mostrar no site
+            Mostrar no site (aparece quando tiver foto e peças livres)
           </label>
 
           <div>

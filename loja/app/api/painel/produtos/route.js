@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { del } from '@vercel/blob';
 import { exigirLogin } from '@/lib/auth';
-import { lerEstoque, mudarEstoque, reservadoPor } from '@/lib/estoque';
+import { lerEstoque, mudarEstoque, reservadoPor, visivelNoSite } from '@/lib/estoque';
 import { ErroLoja, urlMidia } from '@/lib/dados';
 import { categoriaPorNome, CATEGORIAS } from '@/lib/regras';
 import { ok, erro } from '@/lib/api';
@@ -12,6 +12,8 @@ function paraPainel(p, reservado) {
   return {
     ...p,
     reservado: reservado[p.id] || 0,
+    livres: Math.max(0, p.estoque - (reservado[p.id] || 0)),
+    noSite: visivelNoSite(p, reservado),
     fotosUrl: (p.fotos || []).map(urlMidia),
     videoUrl: urlMidia(p.video),
   };
