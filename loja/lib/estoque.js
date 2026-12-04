@@ -1,5 +1,6 @@
 // Estoque: um só arquivo com as peças, as reservas (pedidos esperando pagamento) e as baixas já feitas.
 import seed from './seed.json';
+import fotosBullStok from './fotosBullStok.json';
 import { lerJSON, mudarJSON, ErroLoja, urlMidia } from './dados';
 import { categoriaPorNome } from './regras';
 
@@ -28,9 +29,17 @@ function inicial() {
 
 export async function lerEstoque() {
   const r = await lerJSON(CAMINHO);
-  if (r) return r.data;
-  // Primeira vez: cria o arquivo com as peças vindas do Bull-Stok.
-  return mudarJSON(CAMINHO, inicial, (doc) => doc);
+  if (r && r.data.fotosBullStok) return r.data;
+  // Primeira vez: cria o arquivo com as peças do Bull-Stok e põe as fotos que vieram de lá
+  // nas peças que ainda não têm foto (uma vez só; fotos postas no painel não são trocadas).
+  return mudarJSON(CAMINHO, inicial, (doc) => {
+    if (doc.fotosBullStok) return undefined;
+    for (const p of doc.produtos) {
+      if (!(p.fotos || []).length && fotosBullStok[p.id]) p.fotos = [...fotosBullStok[p.id]];
+    }
+    doc.fotosBullStok = Date.now();
+    return doc;
+  });
 }
 
 export function mudarEstoque(mudar) {

@@ -40,7 +40,10 @@ function numero(v, campo) {
 }
 
 function midiaValida(caminho) {
-  return typeof caminho === 'string' && caminho.startsWith('midia/') ? caminho : '';
+  if (typeof caminho !== 'string') return '';
+  if (caminho.startsWith('midia/')) return caminho;
+  if (/^\/fotos\/[a-f0-9]{32}\.jpg$/.test(caminho)) return caminho;
+  return '';
 }
 
 // Cria ou atualiza uma peça. Para estoque, aceita "estoque" (valor final) ou "somar" (entrada/saída).
@@ -97,7 +100,8 @@ export async function POST(request) {
       salvo = p;
       return doc;
     });
-    if (removidas.length) del(removidas).catch(() => {});
+    const apagar = removidas.filter((c) => c.startsWith("midia/"));
+    if (apagar.length) del(apagar).catch(() => {});
     const doc = await lerEstoque();
     return ok({ produto: paraPainel(salvo, reservadoPor(doc)) });
   } catch (e) {
@@ -118,6 +122,7 @@ export async function DELETE(request) {
       doc.produtos = doc.produtos.filter((x) => x.id !== id);
       return doc;
     });
+    midia = midia.filter((c) => c.startsWith("midia/"));
     if (midia.length) del(midia).catch(() => {});
     return ok({ apagado: true });
   } catch (e) {

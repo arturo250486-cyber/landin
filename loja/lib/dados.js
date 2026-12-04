@@ -62,5 +62,6 @@ export async function listarCaminhos(prefixo) {
 }
 
 export function urlMidia(pathname) {
-  return pathname ? `/api/midia/${pathname.split('/').map(encodeURIComponent).join('/')}` : '';
+  if (pathname && pathname.startsWith('/fotos/')) return pathname; // fotos que vieram do Bull-Stok
+  return pathname ?`/api/midia/${pathname.split('/').map(encodeURIComponent).join('/')}` : '';
 }
