@@ -1,0 +1,146 @@
+// Estoque: um só arquivo com as peças, as reservas (pedidos esperando pagamento) e as baixas já feitas.
+import seed from './seed.json';
+import { lerJSON, mudarJSON, ErroLoja, urlMidia } from './dados';
+import { categoriaPorNome } from './regras';
+
+const CAMINHO = 'dados/estoque.json';
+
+function inicial() {
+  return {
+    produtos: seed.map(([id, nome, descricao, variacao, preco, estoque, criadoEm]) => ({
+      id,
+      nome,
+      descricao,
+      variacao,
+      categoria: categoriaPorNome(nome),
+      preco,
+      estoque,
+      fotos: [],
+      video: '',
+      ativo: true,
+      criadoEm,
+    })),
+    reservas: {},
+    baixas: {},
+    estornos: {},
+  };
+}
+
+export async function lerEstoque() {
+  const r = await lerJSON(CAMINHO);
+  if (r) return r.data;
+  // Primeira vez: cria o arquivo com as peças vindas do Bull-Stok.
+  return mudarJSON(CAMINHO, inicial, (doc) => doc);
+}
+
+export function mudarEstoque(mudar) {
+  return mudarJSON(CAMINHO, inicial, (doc) => {
+    limparReservasVencidas(doc);
+    return mudar(doc);
+  });
+}
+
+function limparReservasVencidas(doc) {
+  const agora = Date.now();
+  for (const [pedidoId, r] of Object.entries(doc.reservas || {})) {
+    if (r.ate < agora) delete doc.reservas[pedidoId];
+  }
+  const limite = agora - 90 * 24 * 3600 * 1000;
+  for (const k of ['baixas', 'estornos']) {
+    doc[k] = doc[k] || {};
+    for (const [id, em] of Object.entries(doc[k])) if (em < limite) delete doc[k][id];
+  }
+}
+
+export function reservadoPor(doc) {
+  const agora = Date.now();
+  const mapa = {};
+  for (const r of Object.values(doc.reservas || {})) {
+    if (r.ate < agora) continue;
+    for (const i of r.itens) mapa[i.id] = (mapa[i.id] || 0) + i.qtd;
+  }
+  return mapa;
+}
+
+export function produtoPublico(p, reservado = {}) {
+  return {
+    id: p.id,
+    nome: p.nome,
+    descricao: p.descricao || '',
+    variacao: p.variacao || '',
+    categoria: p.categoria,
+    preco: p.preco,
+    disponivel: Math.max(0, p.estoque - (reservado[p.id] || 0)),
+    fotos: (p.fotos || []).map(urlMidia),
+    video: urlMidia(p.video),
+    criadoEm: p.criadoEm,
+  };
+}
+
+export async function produtosPublicos() {
+  const doc = await lerEstoque();
+  const reservado = reservadoPor(doc);
+  return doc.produtos
+    .filter((p) => p.ativo)
+    .map((p) => produtoPublico(p, reservado))
+    .sort((a, b) => (b.fotos.length > 0) - (a.fotos.length > 0) || b.criadoEm - a.criadoEm);
+}
+
+// Reserva as peças de um pedido. Falha se alguma peça não tiver quantidade livre.
+export async function reservar(pedidoId, itens, ate) {
+  let precos = {};
+  await mudarEstoque((doc) => {
+    const reservado = reservadoPor(doc);
+    const faltas = [];
+    precos = {};
+    for (const i of itens) {
+      const p = doc.produtos.find((x) => x.id === i.id);
+      if (!p || !p.ativo) {
+        faltas.push(`${i.nome || 'Uma peça'} não está mais disponível`);
+        continue;
+      }
+      const livre = p.estoque - (reservado[p.id] || 0);
+      if (i.qtd > livre) faltas.push(`${p.nome}: só ${Math.max(0, livre)} disponíveis`);
+      precos[p.id] = { nome: p.nome, preco: p.preco, variacao: p.variacao || '' };
+    }
+    if (faltas.length) throw new ErroLoja(faltas.join('. ') + '.', 409);
+    doc.reservas[pedidoId] = { itens: itens.map((i) => ({ id: i.id, qtd: i.qtd })), ate };
+    return doc;
+  });
+  return precos;
+}
+
+export function liberarReserva(pedidoId) {
+  return mudarEstoque((doc) => {
+    if (!doc.reservas[pedidoId]) return undefined;
+    delete doc.reservas[pedidoId];
+    return doc;
+  });
+}
+
+// Pagamento confirmado: tira as peças do estoque (uma vez só por pedido).
+export function darBaixa(pedidoId, itens) {
+  return mudarEstoque((doc) => {
+    if (doc.baixas[pedidoId]) return undefined;
+    for (const i of itens) {
+      const p = doc.produtos.find((x) => x.id === i.id);
+      if (p) p.estoque -= i.qtd;
+    }
+    delete doc.reservas[pedidoId];
+    doc.baixas[pedidoId] = Date.now();
+    return doc;
+  });
+}
+
+// Pedido pago e depois cancelado: devolve as peças ao estoque (uma vez só).
+export function estornar(pedidoId, itens) {
+  return mudarEstoque((doc) => {
+    if (!doc.baixas[pedidoId] || doc.estornos[pedidoId]) return undefined;
+    for (const i of itens) {
+      const p = doc.produtos.find((x) => x.id === i.id);
+      if (p) p.estoque += i.qtd;
+    }
+    doc.estornos[pedidoId] = Date.now();
+    return doc;
+  });
+}
