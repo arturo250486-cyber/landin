@@ -17,4 +17,4 @@ Site de vendas da Confecções Escobar com estoque ao vivo, sacola, link de paga
 
 Tudo fica no Vercel Blob privado do projeto (`BLOB_READ_WRITE_TOKEN`): `dados/estoque.json`, `dados/pedidos/*.json`, a senha do painel (só o hash) e o token do Mercado Pago. Fotos e vídeos ficam em `midia/`.
 
-O estoque inicial veio do Bull-Stok em 04/12/2026 (`lib/seed.json`). As regras e os contatos estão em `lib/regras.js`.
+O estoque inicial veio do Bull-Stok em 04/12/2026 (`lib/seed.json`): só as 13 peças com foto e com peças restando; as do histórico de vendidas ficaram de fora. As regras e os contatos estão em `lib/regras.js`.

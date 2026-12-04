@@ -27,9 +27,24 @@ function inicial() {
   };
 }
 
+// Peças vindas do Bull-Stok que continuam no site, com a quantidade que ainda resta lá
+// (recebidas menos vendidas nas sacolinhas, em 04/12/2026). As do histórico de vendidas saem.
+const RESTAM_BULLSTOK = Object.fromEntries(seed.map((s) => [s[0], s[5]]));
+const criadaNoPainel = (id) => /^[a-f0-9]{20}$/.test(id);
+
 export async function lerEstoque() {
   const r = await lerJSON(CAMINHO);
-  if (r && r.data.fotosBullStok) return r.data;
+  if (r && r.data.fotosBullStok && r.data.limpezaHistorico) return r.data;
+  if (r && r.data.fotosBullStok) {
+    // Uma vez só: apaga as peças do histórico de vendidas e acerta as quantidades.
+    return mudarJSON(CAMINHO, inicial, (doc) => {
+      if (doc.limpezaHistorico) return undefined;
+      doc.produtos = doc.produtos.filter((p) => p.id in RESTAM_BULLSTOK || criadaNoPainel(p.id));
+      for (const p of doc.produtos) if (p.id in RESTAM_BULLSTOK) p.estoque = RESTAM_BULLSTOK[p.id];
+      doc.limpezaHistorico = Date.now();
+      return doc;
+    });
+  }
   // Primeira vez: cria o arquivo com as peças do Bull-Stok e põe as fotos que vieram de lá
   // nas peças que ainda não têm foto (uma vez só; fotos postas no painel não são trocadas).
   return mudarJSON(CAMINHO, inicial, (doc) => {
@@ -38,6 +53,7 @@ export async function lerEstoque() {
       if (!(p.fotos || []).length && fotosBullStok[p.id]) p.fotos = [...fotosBullStok[p.id]];
     }
     doc.fotosBullStok = Date.now();
+    doc.limpezaHistorico = Date.now(); // estoque novo já nasce só com as peças certas
     return doc;
   });
 }
