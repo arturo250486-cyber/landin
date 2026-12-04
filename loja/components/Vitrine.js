@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useSacola } from './Sacola';
 import { Quantidade } from './Quantidade';
-import { brl, subtitulo } from '@/lib/regras';
+import { brl, subtitulo, linkWhats } from '@/lib/regras';
 
 function normal(t) {
   return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -31,7 +31,12 @@ export function Vitrine({ iniciais }) {
         <span className="aovivo">Estoque ao vivo</span>
       </div>
       {lista.length === 0 ? (
-        <div className="vazio-msg">Nada encontrado. Tente outra busca ou chame no WhatsApp.</div>
+        <div className="vazio-msg">
+          {produtos.length === 0 ? 'Estamos colocando as fotos do estoque no site. ' : 'Nada encontrado com essa busca. '}
+          <a href={linkWhats('Oi, Anselmo! Quero ver as peças de hoje.')} target="_blank" rel="noreferrer" style={{ color: 'var(--vinho)', fontWeight: 600 }}>
+            Chame no WhatsApp para ver as peças de hoje
+          </a>
+        </div>
       ) : (
         <div className="grade">
           {lista.map((p) => (
