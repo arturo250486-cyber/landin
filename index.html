@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modas Escobar | Atacado feminino para lojistas</title>
+<meta name="description" content="Roupa feminina no atacado com estoque, preço e modelos sempre à vista. Consulte quantidades e preços antes de fechar o pedido. Atendimento pelo WhatsApp.">
+<meta name="theme-color" content="#A3215F">
+<meta property="og:title" content="Modas Escobar | Atacado feminino para lojistas">
+<meta property="og:description" content="Veja o estoque, os preços e os modelos antes de comprar. Atendimento pelo WhatsApp.">
+<meta property="og:image" content="logo.svg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/*
+  Modas Escobar: landing page para lojistas.
+  Ideia: a etiqueta de roupa. A peça principal é uma etiqueta pendurada
+  com a lista do estoque; o resto da página é papel rosado e costura tracejada.
+  Cores: vinho #A3215F, vinho escuro #5E1036, rosa-etiqueta #F7BCD6,
+  papel #FBF1F5, tinta #2A1620.
+  Fonte: Archivo em várias larguras (larga nos títulos, normal no texto).
+*/
+:root {
+  --vinho: #A3215F;
+  --vinho-escuro: #5E1036;
+  --rosa: #F7BCD6;
+  --papel: #FBF1F5;
+  --tinta: #2A1620;
+  --tinta-suave: #6B4A5A;
+  --branco: #FFFFFF;
+  --costura: 2px dashed rgba(163, 33, 95, .35);
+  --largura: 1160px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(var(--largura), 100% - 40px); margin-inline: auto; }
+
+h1, h2, h3 {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+h1 { font-weight: 800; font-size: clamp(2.3rem, 5.4vw, 4.4rem); }
+h2 { font-weight: 750; font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+h3 { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.2; }
+p { margin: 0; }
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn-vinho { background: var(--vinho); color: var(--branco); }
+.btn-vinho:hover { background: var(--vinho-escuro); }
+.btn-branco { background: var(--branco); color: var(--vinho); }
+.btn-branco:hover { background: var(--rosa); }
+.btn:active { transform: scale(.97); }
+
+/* Topo */
+.topo { padding: 18px 0; }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca img { width: 48px; height: 48px; border-radius: 12px; }
+.marca span {
+  font-weight: 800;
+  font-size: 1.25rem;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  color: var(--vinho-escuro);
+}
+.topo .btn { padding: 11px 18px; font-size: .95rem; }
+
+/* Hero */
+.hero { padding: 40px 0 88px; }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.hero-texto { padding-top: 48px; }
+.hero h1 { color: var(--vinho-escuro); max-width: 13ch; }
+.hero .sub { margin-top: 26px; font-size: 1.2rem; color: var(--tinta-suave); max-width: 46ch; }
+.hero .acoes { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.hero .apoio { font-size: .95rem; color: var(--tinta-suave); max-width: 26ch; }
+
+/* A etiqueta */
+.etiqueta-area { position: relative; padding-top: 70px; display: flex; justify-content: center; }
+.cordao {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 92px;
+  background: repeating-linear-gradient(var(--tinta-suave) 0 6px, transparent 6px 9px);
+  transform: translateX(-50%);
+}
+.etiqueta {
+  position: relative;
+  width: min(100%, 430px);
+  background: var(--vinho);
+  color: var(--branco);
+  border-radius: 26px 26px 18px 18px;
+  padding: 58px 30px 30px;
+  transform-origin: 50% -70px;
+  animation: balanco 2.4s cubic-bezier(.3, .6, .3, 1) both;
+  box-shadow: 0 28px 50px -24px rgba(94, 16, 54, .55);
+}
+.etiqueta::before {
+  /* costura tracejada por dentro */
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed rgba(247, 188, 214, .55);
+  border-radius: 18px 18px 12px 12px;
+  pointer-events: none;
+}
+.etiqueta .furo {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 4px var(--rosa);
+}
+.etiqueta-cab { display: flex; align-items: center; gap: 14px; }
+.etiqueta-cab img { width: 54px; height: 54px; border-radius: 14px; box-shadow: 0 0 0 3px var(--rosa); }
+.etiqueta-cab strong {
+  display: block;
+  font-size: 1.35rem;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.etiqueta-cab small { color: var(--rosa); font-size: .9rem; }
+.lista { list-style: none; margin: 24px 0 0; padding: 0; }
+.lista li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-top: 1px dashed rgba(247, 188, 214, .5);
+}
+.lista .peca { font-weight: 650; }
+.lista .preco { font-weight: 800; font-variation-settings: "wdth" 110; text-align: right; }
+.lista .det { color: var(--rosa); font-size: .88rem; }
+.lista .qtd { color: var(--rosa); font-size: .88rem; text-align: right; font-variant-numeric: tabular-nums; }
+.etiqueta-rodape { margin-top: 14px; font-size: .85rem; color: var(--rosa); }
+
+@keyframes balanco {
+  0%   { transform: rotate(-7deg); }
+  30%  { transform: rotate(4deg); }
+  55%  { transform: rotate(-2deg); }
+  78%  { transform: rotate(.8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Seções */
+.secao { padding: 88px 0; }
+.secao-cab { max-width: 640px; }
+.secao-cab p { margin-top: 16px; color: var(--tinta-suave); font-size: 1.1rem; }
+
+/* Benefícios */
+.beneficios { background: var(--branco); }
+.beneficios h2 { color: var(--vinho-escuro); }
+.grade {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 48px;
+}
+.grade article { padding: 28px 0 34px; border-top: var(--costura); }
+.grade h3 { color: var(--vinho); }
+.grade p { margin-top: 10px; color: var(--tinta-suave); max-width: 36ch; }
+
+/* Como funciona */
+.passos { margin: 52px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: passo; }
+.passos li { counter-increment: passo; position: relative; padding-top: 14px; }
+.passos li::before {
+  content: counter(passo);
+  display: block;
+  font-size: 4.2rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 1;
+  color: var(--vinho);
+  margin-bottom: 14px;
+}
+.passos li::after {
+  /* fio tracejado ligando os passos */
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 54px;
+  right: -14px;
+  border-top: var(--costura);
+}
+.passos li:last-child::after { display: none; }
+.passos h3 { color: var(--vinho-escuro); }
+.passos p { margin-top: 8px; color: var(--tinta-suave); }
+.btn-passos { margin-top: 44px; }
+.secao h2 { color: var(--vinho-escuro); }
+
+/* Compromissos */
+.compromissos { background: var(--rosa); }
+.compromissos .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.compromissos h2 { color: var(--vinho-escuro); }
+.citacao {
+  margin: 30px 0 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--vinho-escuro);
+  max-width: 30ch;
+}
+.citacao footer { margin-top: 14px; font-size: 1rem; font-weight: 700; color: var(--vinho); }
+.compromissos ul { list-style: none; margin: 0; padding: 0; }
+.compromissos li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 2px dashed rgba(94, 16, 54, .3);
+}
+.compromissos li:first-child { padding-top: 4px; }
+.compromissos li svg { width: 28px; height: 28px; color: var(--vinho); margin-top: 2px; }
+.compromissos li strong { display: block; color: var(--vinho-escuro); }
+.compromissos li span { color: var(--tinta); }
+
+/* Chamada final */
+.chamada { background: var(--vinho); color: var(--branco); text-align: center; padding: 96px 0; }
+.chamada h2 { max-width: 18ch; margin: 0 auto; }
+.chamada p { margin: 20px auto 0; max-width: 50ch; color: #FBE3EE; font-size: 1.15rem; }
+.chamada .btn { margin-top: 34px; }
+.chamada .apoio { margin-top: 16px; font-size: .95rem; color: var(--rosa); }
+
+/* Rodapé */
+.rodape { background: var(--vinho-escuro); color: #F3D4E2; padding: 40px 0 110px; font-size: .95rem; }
+.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+.rodape .marca span { color: var(--branco); }
+.rodape a { color: var(--branco); }
+
+/* Botão flutuante */
+.flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 14px 16px;
+  border-radius: 999px;
+  background: var(--vinho);
+  color: var(--branco);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -8px rgba(94, 16, 54, .6), 0 0 0 3px var(--papel);
+}
+.flutuante svg { width: 26px; height: 26px; }
+.flutuante:hover { background: var(--vinho-escuro); }
+
+/* Celular */
+@media (max-width: 900px) {
+  .hero { padding: 16px 0 64px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .hero-texto { padding-top: 16px; }
+  .grade { grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .passos { grid-template-columns: 1fr 1fr; gap: 36px 28px; }
+  .passos li::after { display: none; }
+  .compromissos .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .secao { padding: 68px 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .topo .btn span { display: none; }
+  .topo .btn { padding: 11px; }
+  .grade { grid-template-columns: 1fr; }
+  .passos { grid-template-columns: 1fr; }
+  .etiqueta { padding: 54px 22px 24px; }
+  .hero .acoes .btn { width: 100%; justify-content: center; }
+  .flutuante span { display: none; }
+  .flutuante { padding: 16px; }
+  .chamada { padding: 76px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .etiqueta { animation: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-conversa" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2.5c-5.25 0-9.5 3.86-9.5 8.62 0 2.5 1.18 4.75 3.06 6.32L4.8 21.1a.6.6 0 0 0 .82.69l4.2-1.86c.7.13 1.43.2 2.18.2 5.25 0 9.5-3.86 9.5-8.62S17.25 2.5 12 2.5Zm-4.25 10a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm4.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/>
+  </symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.4"/>
+    <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.3"/>
+  </symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Modas Escobar, início">
+      <img src="logo.svg" alt="" width="48" height="48">
+      <span>Modas Escobar</span>
+    </a>
+    <a class="btn btn-vinho js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener" aria-label="Chamar a Modas Escobar no WhatsApp">
+      <svg aria-hidden="true"><use href="#i-conversa"/></svg>
+      <span>Chamar no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-texto">
+        <h1>Atacado feminino com estoque, preço e modelos sempre à vista</h1>
+        <p class="sub">Na Modas Escobar você consulta quantidades, preços e modelos disponíveis antes de fechar o pedido. Roupa feminina de qualidade, pelo melhor preço do atacado, com entrega rápida para a sua loja.</p>
+        <div class="acoes">
+          <a class="btn btn-vinho js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-conversa"/></svg>
+            Ver estoque no WhatsApp
+          </a>
+          <p class="apoio">Atendimento rápido para lojistas e revendedores. Sem compromisso.</p>
+        </div>
+      </div>
+
+      <div class="etiqueta-area" aria-label="Exemplo da lista de estoque que você recebe no WhatsApp">
+        <div class="cordao" aria-hidden="true"></div>
+        <div class="etiqueta">
+          <div class="furo" aria-hidden="true"></div>
+          <div class="etiqueta-cab">
+            <img src="logo.svg" alt="" width="54" height="54">
+            <div>
+              <strong>Estoque de hoje</strong>
+              <small>Modelo, quantidade e preço por peça</small>
+            </div>
+          </div>
+          <ul class="lista">
+            <li><span class="peca">Vestido alça</span><span class="preco">R$ 35,00</span><span class="det">Viscose sarjado, com bojo</span><span class="qtd">59 peças</span></li>
+            <li><span class="peca">Conjunto Duna</span><span class="preco">R$ 22,00</span><span class="det">Estampado e liso, P ao GG</span><span class="qtd">73 peças</span></li>
+            <li><span class="peca">Saia Amarante</span><span class="preco">R$ 15,00</span><span class="det">Tecido sensorial</span><span class="qtd">141 peças</span></li>
+            <li><span class="peca">Camisa Shambrai</span><span class="preco">R$ 18,00</span><span class="det">Manga longa</span><span class="qtd">70 peças</span></li>
+            <li><span class="peca">Croped coquito</span><span class="preco">R$ 8,50</span><span class="det">Suplex</span><span class="qtd">125 peças</span></li>
+          </ul>
+          <p class="etiqueta-rodape">Exemplo da lista que você recebe no WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao beneficios" aria-labelledby="t-beneficios">
+    <div class="wrap">
+      <div class="secao-cab">
+        <h2 id="t-beneficios">Por que comprar com a gente</h2>
+      </div>
+      <div class="grade">
+        <article>
+          <h3>Estoque transparente</h3>
+          <p>Você vê quantas peças temos de cada modelo, cor e tamanho. Nada de pedir e descobrir depois que acabou.</p>
+        </article>
+        <article>
+          <h3>Preço de atacado de verdade</h3>
+          <p>Trabalhamos com o melhor preço para quem revende, para você ter margem e competir na sua região.</p>
+        </article>
+        <article>
+          <h3>Qualidade que volta como cliente</h3>
+          <p>Peças selecionadas, bom tecido e bom acabamento. Cliente satisfeita volta à sua loja.</p>
+        </article>
+        <article>
+          <h3>Variedade completa</h3>
+          <p>Todo tipo de roupa feminina em um só fornecedor: vestidos, blusas, calças, saias, conjuntos, moda casual e muito mais.</p>
+        </article>
+        <article>
+          <h3>Entrega rápida</h3>
+          <p>Separamos e enviamos o seu pedido com agilidade, para a mercadoria chegar enquanto a tendência ainda está vendendo.</p>
+        </article>
+        <article>
+          <h3>Honestidade e responsabilidade</h3>
+          <p>O que mostramos é o que você recebe. Combinado é cumprido, com prazo, quantidade e preço claros.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="secao-cab">
+        <h2 id="t-como">Como funciona</h2>
+        <p>Do primeiro contato até a mercadoria na sua loja, em quatro passos.</p>
+      </div>
+      <ol class="passos">
+        <li>
+          <h3>Consulte o estoque</h3>
+          <p>Chame no WhatsApp ou acesse nosso catálogo e veja modelos, quantidades e preços atualizados.</p>
+        </li>
+        <li>
+          <h3>Monte seu pedido</h3>
+          <p>Escolha as peças, cores e tamanhos que mais vendem na sua loja. Tiramos todas as suas dúvidas.</p>
+        </li>
+        <li>
+          <h3>Confirme e pague</h3>
+          <p>Você recebe o resumo do pedido com valores claros, sem surpresa, e escolhe a forma de pagamento.</p>
+        </li>
+        <li>
+          <h3>Receba rápido</h3>
+          <p>Separamos e enviamos com agilidade. Você acompanha o envio até a mercadoria chegar.</p>
+        </li>
+      </ol>
+      <a class="btn btn-vinho btn-passos js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-conversa"/></svg>
+        Ver estoque no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="secao compromissos" aria-labelledby="t-compromissos">
+    <div class="wrap">
+      <div>
+        <h2 id="t-compromissos">Nossos compromissos com você</h2>
+        <blockquote class="citacao">
+          <p>Somos uma marca que está crescendo junto com nossos clientes. Cada lojista que confia na Modas Escobar recebe o mesmo cuidado: transparência, bom preço e entrega no prazo.</p>
+          <footer>Anselmo Arturo, Modas Escobar</footer>
+        </blockquote>
+        <!--
+          Espaço para depoimentos reais. Quando tiver, cole aqui, por exemplo:
+          <blockquote class="citacao"><p>Texto do depoimento.</p><footer>Nome, Loja, Cidade</footer></blockquote>
+        -->
+      </div>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><strong>Estoque real</strong><span>Só oferecemos o que temos disponível.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><strong>Preço claro</strong><span>O valor combinado é o valor cobrado.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><strong>Produto conforme anunciado</strong><span>O que você vê é o que você recebe.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><strong>Prazo cumprido</strong><span>Informamos o prazo de envio e cumprimos.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg><div><strong>Atendimento direto</strong><span>Você fala com quem conhece o estoque, sem enrolação.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chamada" aria-labelledby="t-chamada">
+    <div class="wrap">
+      <h2 id="t-chamada">Quer saber o que temos no estoque hoje?</h2>
+      <p>Chame a Modas Escobar no WhatsApp e receba a lista de modelos, quantidades e preços atualizados.</p>
+      <a class="btn btn-branco js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-conversa"/></svg>
+        Ver estoque no WhatsApp
+      </a>
+      <p class="apoio">Atendimento rápido para lojistas e revendedores. Sem compromisso.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Voltar ao início">
+      <img src="logo.svg" alt="" width="48" height="48">
+      <span>Modas Escobar</span>
+    </a>
+    <p>Atendimento: Anselmo Arturo, WhatsApp <a class="js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener">(11) 94641-4500</a></p>
+    <p>&copy; <span id="ano">2026</span> Modas Escobar. Roupa feminina no atacado.</p>
+  </div>
+</footer>
+
+<a class="flutuante js-whats" href="https://wa.me/5511946414500" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-conversa"/></svg>
+  <span>Chamar no WhatsApp</span>
+</a>
+
+<script>
+  // Número e mensagem do WhatsApp: troque aqui se precisar.
+  var WHATS_NUMERO = "5511946414500";
+  var WHATS_MENSAGEM = "Oi, Anselmo! Vi o site da Modas Escobar e quero ver o estoque de hoje.";
+  var link = "https://wa.me/" + WHATS_NUMERO + "?text=" + encodeURIComponent(WHATS_MENSAGEM);
+  document.querySelectorAll(".js-whats").forEach(function (a) { a.href = link; });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
