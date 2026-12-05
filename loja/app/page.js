@@ -101,7 +101,7 @@ export default async function Inicio() {
           </div>
         </section>
 
-        <section style={{ background: 'var(--rosa)' }}>
+        <section id="sobre" style={{ background: 'var(--rosa)', scrollMarginTop: 130 }}>
           <div className="wrap secao blocos">
             <div className="bloco" style={{ padding: 0 }}>
               <span className="sobrelinha">Quem atende você</span>

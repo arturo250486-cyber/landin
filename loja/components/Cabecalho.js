@@ -20,16 +20,27 @@ export function Cabecalho() {
       <div className="faixa-topo">
         Atacado a partir de {ATACADO_MINIMO} peças com <strong>entrega grátis</strong> · Pedido mínimo {PEDIDO_MINIMO} peças · Enviamos para todo o Brasil
       </div>
+      <div className="banner">
+        <Link href="/" aria-label="Modas Escobar – página inicial">
+          <img
+            src="/cabecalho.jpg"
+            srcSet="/cabecalho-1200.jpg 1200w, /cabecalho.jpg 2400w"
+            sizes="100vw"
+            alt="Modas Escobar – Moda feminina"
+            width="2400"
+            height="391"
+          />
+        </Link>
+        <nav className="banner-links" aria-label="Menu">
+          <Link href="/" style={{ left: '81%', width: '3.6%' }}>Início</Link>
+          <Link href="/#estoque" style={{ left: '84.8%', width: '4.4%' }}>Coleções</Link>
+          <Link href="/#sobre" style={{ left: '89.6%', width: '3.4%' }}>Sobre</Link>
+          <Link href="/#contato" style={{ left: '93.4%', width: '4.2%' }}>Contato</Link>
+        </nav>
+      </div>
       <header className="cabecalho">
         <div className="wrap">
           <div className="cab-linha">
-            <Link href="/" className="logo">
-              <img src="/logo.svg" alt="" />
-              <span>
-                <strong>Modas Escobar</strong>
-                <small>Confecções Escobar · Brás SP</small>
-              </span>
-            </Link>
             <label className="busca">
               <IconeBusca />
               <input
@@ -68,7 +79,7 @@ export function Cabecalho() {
 
 export function Rodape() {
   return (
-    <footer className="rodape">
+    <footer className="rodape" id="contato">
       <div className="wrap">
         <div>
           <strong>Modas Escobar</strong>

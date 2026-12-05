@@ -131,3 +131,13 @@ img, video { max-width: 100%; display: block; }
 .restam::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .restam.poucas { color: #8a4b00; background: #fdf0dc; }
 .restam.grande { font-size: 16px; padding: 8px 14px; }
+
+.banner { position: relative; background: #efe9e1; line-height: 0; }
+.banner img { width: 100%; height: auto; display: block; }
+.banner-links a { position: absolute; top: 36%; height: 28%; font-size: 0; color: transparent; border-radius: 6px; }
+.banner-links a:focus-visible { outline: 2px solid #8a6d3b; }
+/* No celular, a faixa mostra o centro (nome da marca) com mais altura; os links da imagem somem. */
+@media (max-width: 700px) {
+  .banner img { height: 110px; object-fit: cover; object-position: 50% 50%; }
+  .banner-links { display: none; }
+}
