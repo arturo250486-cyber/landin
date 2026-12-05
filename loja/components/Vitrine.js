@@ -48,6 +48,16 @@ export function Vitrine({ iniciais }) {
   );
 }
 
+// Quantas peças ainda tem no estoque, bem à vista no cartão.
+export function Restam({ n, grande }) {
+  const poucas = n <= 10;
+  return (
+    <span className={`restam${poucas ? ' poucas' : ''}${grande ? ' grande' : ''}`}>
+      {poucas ? `Últimas ${n} ${n === 1 ? 'peça' : 'peças'} no estoque` : `Restam ${n.toLocaleString('pt-BR')} peças no estoque`}
+    </span>
+  );
+}
+
 export function FotoOuMarca({ src, alt }) {
   if (src) return <img src={src} alt={alt} loading="lazy" />;
   return (
@@ -75,6 +85,7 @@ function Card({ p }) {
         {subtitulo(p) && <div className="card-sub">{subtitulo(p)}</div>}
       </div>
       <span className="preco">{brl(p.preco)}</span>
+      <Restam n={p.disponivel} />
       <div className="add-linha">
         <Quantidade valor={qtd} min={1} max={Math.max(1, livre)} onChange={setQtd} />
         <button

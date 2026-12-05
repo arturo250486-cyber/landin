@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useSacola } from './Sacola';
 import { Quantidade } from './Quantidade';
-import { FotoOuMarca } from './Vitrine';
+import { FotoOuMarca, Restam } from './Vitrine';
 import { brl, subtitulo, linkWhats, ATACADO_MINIMO, PEDIDO_MINIMO } from '@/lib/regras';
 
 export function DetalheProduto({ inicial }) {
@@ -42,7 +42,8 @@ export function DetalheProduto({ inicial }) {
         <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.1 }}>{p.nome}</h1>
         {subtitulo(p) && <p style={{ margin: 0, fontSize: 17, color: '#444' }}>{subtitulo(p)}</p>}
         <span className="preco" style={{ fontSize: 30 }}>{brl(p.preco)}</span>
-        <span className="aovivo">{p.disponivel > 0 ? `${p.disponivel} em estoque agora` : 'Esgotado'}</span>
+        {p.disponivel > 0 ? <Restam n={p.disponivel} grande /> : <span className="restam poucas grande">Esgotado</span>}
+        <span className="aovivo">Estoque ao vivo: a quantidade muda na hora em que alguém compra</span>
         {p.disponivel > 0 && (
           <div className="add-linha" style={{ maxWidth: 420 }}>
             <Quantidade valor={qtd} min={1} max={Math.max(1, livre)} onChange={setQtd} />
