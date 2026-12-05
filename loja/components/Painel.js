@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { upload } from '@vercel/blob/client';
 import { brl, STATUS, linkWhats, calcularTotais } from '@/lib/regras';
 import { Quantidade } from './Quantidade';
-import { Sacolinhas, Lembretes } from './painel/Sacolinhas';
+import { Sacolinhas, Lembretes, VendaSheet } from './painel/Sacolinhas';
 import { Financeiro } from './painel/Financeiro';
 import { Dre } from './painel/Dre';
 import { totaisTopo, clientes, concluido, pecas } from './painel/comum';
@@ -159,8 +159,8 @@ export function Painel() {
         {aba === 'financeiro' && sac && <Financeiro sac={sac} />}
         {aba === 'dre' && sac && <Dre sac={sac} pedidos={pedidos} produtos={produtos} agir={agir} />}
         {aba === 'pedidos' && <Pedidos />}
-        {aba === 'estoque' && <Estoque key="estoque" />}
-        {aba === 'fora' && <Estoque key="fora" modo="fora" />}
+        {aba === 'estoque' && <Estoque key="estoque" agir={agir} nomesClientes={cls.map((c) => c.nome)} />}
+        {aba === 'fora' && <Estoque key="fora" modo="fora" agir={agir} nomesClientes={cls.map((c) => c.nome)} />}
         {aba === 'venda' && <Venda />}
         {aba === 'config' && <Config />}
       </main>
@@ -289,8 +289,10 @@ function situacaoSite(p) {
   return { texto: 'Sem foto: fora do site', cor: '#B26A00' };
 }
 
-function Estoque({ modo = 'todos' }) {
+function Estoque({ modo = 'todos', agir, nomesClientes }) {
   const [dados, setDados] = useState(null);
+  const [vendendo, setVendendo] = useState(null);
+  const [aviso, setAviso] = useState('');
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState(modo === 'fora' ? 'esgotadas' : '');
   const [editando, setEditando] = useState(null);
@@ -348,20 +350,44 @@ function Estoque({ modo = 'todos' }) {
       )}
       {lista.length === 0 && <div className="vazio-msg">Nenhuma peça aqui.</div>}
       {lista.map((p) => (
-        <button key={p.id} onClick={() => setEditando(p)} style={{ ...estilo.linha, width: '100%', background: 'none', border: 0, borderBottom: '1px solid #f0f0f0', textAlign: 'left', cursor: 'pointer', opacity: p.ativo ? 1 : 0.5 }}>
-          {p.fotosUrl[0] ? <img src={p.fotosUrl[0]} alt="" style={estilo.mini} /> : <div style={{ ...estilo.mini, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#A3215F' }}>sem foto</div>}
-          <span style={{ flex: 1, minWidth: 0 }}>
-            <strong style={{ display: 'block' }}>{p.nome}</strong>
-            <span style={{ fontSize: 13, color: '#555' }}>{[p.descricao, p.variacao].filter(Boolean).join(' · ') || p.categoria}</span>
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: situacaoSite(p).cor, marginTop: 2 }}>{situacaoSite(p).texto}</span>
-          </span>
-          <span style={{ textAlign: 'right', fontSize: 14 }}>
-            <b>{brl(p.preco)}</b>
-            <br />
-            {p.estoque} un.{p.reservado ? <span style={{ color: '#B26A00' }}> · {p.reservado} reserv.</span> : ''}
-          </span>
-        </button>
+        <div key={p.id} style={{ ...estilo.linha, borderBottom: '1px solid #f0f0f0', opacity: p.ativo ? 1 : 0.55 }}>
+          <button onClick={() => setEditando(p)} aria-label={`Editar ${p.nome}`} style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 0, background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer' }}>
+            {p.fotosUrl[0] ? <img src={p.fotosUrl[0]} alt="" style={estilo.mini} /> : <div style={{ ...estilo.mini, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#A3215F' }}>sem foto</div>}
+            <span style={{ flex: 1, minWidth: 0 }}>
+              <strong style={{ display: 'block' }}>{p.nome}</strong>
+              <span style={{ fontSize: 13, color: '#555' }}>{[p.descricao, p.variacao].filter(Boolean).join(' · ') || p.categoria}</span>
+              <span style={{ display: 'block', fontSize: 12, fontWeight: 700, color: situacaoSite(p).cor, marginTop: 2 }}>{situacaoSite(p).texto}</span>
+            </span>
+            <span style={{ textAlign: 'right', fontSize: 14 }}>
+              <b>{brl(p.preco)}</b>
+              <br />
+              {p.livres} livres{p.reservado ? <span style={{ color: '#B26A00' }}> · {p.reservado} reserv.</span> : ''}
+            </span>
+          </button>
+          <button
+            className="btn btn-vinho"
+            style={{ minHeight: 40, padding: '0 16px', fontSize: 14 }}
+            disabled={p.livres <= 0 || !agir}
+            onClick={() => setVendendo(p)}
+          >
+            Vender
+          </button>
+        </div>
       ))}
+      {vendendo && (
+        <VendaSheet
+          produtos={dados.produtos}
+          nomesClientes={nomesClientes || []}
+          produtoInicial={vendendo}
+          fechar={() => setVendendo(null)}
+          agir={async (payload) => {
+            await agir(payload);
+            await carregar();
+            setAviso(`Venda registrada: ${payload.itens.map((i) => `${i.qtd}× ${dados.produtos.find((x) => x.id === i.produtoId)?.nome || i.produtoNome}`).join(', ')} para ${payload.cliente}.`);
+          }}
+        />
+      )}
+      {aviso && <span className="aviso aviso-ok" style={{ position: 'sticky', bottom: 12, display: 'block', marginTop: 12 }} onClick={() => setAviso('')}>{aviso}</span>}
       {editando && (
         <Editor
           inicial={editando}

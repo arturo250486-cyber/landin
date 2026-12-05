@@ -71,9 +71,13 @@ function textoCobranca(c, pagamentos) {
 
 /* ---------------- Registrar venda / + Peça ---------------- */
 
-export function VendaSheet({ produtos, nomesClientes, clienteFixo, fechar, agir }) {
+export function VendaSheet({ produtos, nomesClientes, clienteFixo, produtoInicial, fechar, agir }) {
   const [cliente, setCliente] = useState(clienteFixo || '');
-  const [linhas, setLinhas] = useState([{ produtoId: '', produtoNome: '', qtd: '', preco: '', obs: '' }]);
+  const [linhas, setLinhas] = useState([
+    produtoInicial
+      ? { produtoId: produtoInicial.id, produtoNome: '', qtd: '', preco: String(produtoInicial.preco).replace('.', ','), obs: '' }
+      : { produtoId: '', produtoNome: '', qtd: '', preco: '', obs: '' },
+  ]);
   const [busca, setBusca] = useState('');
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
@@ -103,7 +107,7 @@ export function VendaSheet({ produtos, nomesClientes, clienteFixo, fechar, agir 
 
   return (
     <Folha
-      titulo={clienteFixo ? `+ Peça para ${clienteFixo}` : 'Registrar venda'}
+      titulo={clienteFixo ? `+ Peça para ${clienteFixo}` : produtoInicial ? `Vender ${produtoInicial.nome}` : 'Registrar venda'}
       fechar={fechar}
       rodape={
         <>
