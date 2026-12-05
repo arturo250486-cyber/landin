@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useSacola, LinhaSacola, AvisosEstoque } from './Sacola';
-import { brl, mensagemRegra, PEDIDO_MINIMO, FORMAS_ENTREGA } from '@/lib/regras';
+import { Fita } from './Fita';
+import { brl, PEDIDO_MINIMO, FORMAS_ENTREGA } from '@/lib/regras';
 
 export function FecharPedido() {
   const s = useSacola();
@@ -48,7 +49,7 @@ export function FecharPedido() {
   return (
     <div className="colunas">
       <div>
-        <h1 style={{ marginTop: 0 }}>Sua sacola</h1>
+        <h1 className="titulo-pagina">Sua sacola</h1>
         <AvisosEstoque />
         {s.linhas.map((l) => (
           <LinhaSacola key={l.id} linha={l} />
@@ -56,7 +57,7 @@ export function FecharPedido() {
         <Link href="/#estoque" className="link-mini" style={{ display: 'inline-block', marginTop: 16 }}>+ Continuar escolhendo</Link>
       </div>
       <form className="caixa form" onSubmit={enviar}>
-        <h2 style={{ margin: 0, fontSize: 22 }}>Seus dados</h2>
+        <h2 className="titulo-caixa">Seus dados</h2>
         <div className="form-duas">
           <label>Nome ou nome da loja<input required autoComplete="name" {...campo('nome')} /></label>
           <label>WhatsApp<input required type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" {...campo('whatsapp')} /></label>
@@ -79,7 +80,7 @@ export function FecharPedido() {
         </label>
         <label>Observação (opcional)<textarea rows={2} {...campo('observacao')} /></label>
 
-        <span className="aviso">{mensagemRegra(s.totais.pecas)}</span>
+        <Fita pecas={s.totais.pecas} />
         <div className="linha-total"><span>{s.totais.pecas} peças</span><span>{brl(s.totais.subtotal)}</span></div>
         <div className="linha-total"><span>Entrega</span><span>{s.totais.frete ? brl(s.totais.frete) : 'Grátis'}</span></div>
         <div className="linha-total grande"><span>Total</span><span>{brl(s.totais.total)}</span></div>

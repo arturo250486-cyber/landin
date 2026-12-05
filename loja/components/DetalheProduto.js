@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useSacola } from './Sacola';
 import { Quantidade } from './Quantidade';
-import { FotoOuMarca, Restam } from './Vitrine';
+import { FotoOuMarca, Restam, Etiqueta } from './Vitrine';
 import { brl, subtitulo, linkWhats, ATACADO_MINIMO, PEDIDO_MINIMO } from '@/lib/regras';
 
 export function DetalheProduto({ inicial }) {
@@ -37,16 +37,17 @@ export function DetalheProduto({ inicial }) {
           </div>
         )}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <Link href="/#estoque" className="link-mini">← Voltar ao estoque</Link>
-        <span className="sobrelinha">{p.categoria}</span>
-        <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.1 }}>{p.nome}</h1>
-        {subtitulo(p) && <p style={{ margin: 0, fontSize: 17, color: '#444' }}>{subtitulo(p)}</p>}
-        <span className="preco" style={{ fontSize: 30 }}>{brl(p.preco)}</span>
+      <div className="detalhe">
+        <nav className="trilha" aria-label="Você está em">
+          <Link href="/#estoque">Estoque</Link> / <span>{p.categoria}</span>
+        </nav>
+        <h1 className="detalhe-nome">{p.nome}</h1>
+        {subtitulo(p) && <p className="detalhe-sub">{subtitulo(p)}</p>}
+        <Etiqueta valor={p.preco} grande />
         {p.disponivel > 0 ? <Restam n={p.disponivel} grande /> : <span className="restam poucas grande">Esgotado</span>}
         <span className="aovivo">Estoque ao vivo: a quantidade muda na hora em que alguém compra</span>
         {p.disponivel > 0 && (
-          <div className="add-linha" style={{ maxWidth: 420 }}>
+          <div className="add-linha add-detalhe">
             <Quantidade valor={qtd} min={1} max={Math.max(1, livre)} onChange={setQtd} />
             <button className="btn btn-vinho" disabled={livre <= 0} onClick={() => { s.adicionar(p.id, qtd); setQtd(1); s.abrir(); }}>
               {livre <= 0 ? 'Tudo na sacola' : 'Adicionar à sacola'}
@@ -54,7 +55,7 @@ export function DetalheProduto({ inicial }) {
           </div>
         )}
         {naSacola > 0 && <span style={{ color: '#1c6b3a', fontWeight: 600 }}>{naSacola} na sua sacola</span>}
-        <div className="caixa" style={{ fontSize: 14, lineHeight: 1.7, color: '#444' }}>
+        <div className="caixa caixa-regra">
           Pedido mínimo de {PEDIDO_MINIMO} peças (pode misturar modelos). A partir de {ATACADO_MINIMO} peças, preço de atacado e
           entrega grátis.
         </div>

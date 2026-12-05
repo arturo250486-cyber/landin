@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSacola } from './Sacola';
 import { IconeBusca, IconeSacola, IconeWhats } from './Icones';
+import { Fita } from './Fita';
 import { LOJA, CATEGORIAS, ATACADO_MINIMO, PEDIDO_MINIMO, linkWhats } from '@/lib/regras';
 
 export function Cabecalho() {
@@ -18,7 +19,7 @@ export function Cabecalho() {
   return (
     <>
       <div className="faixa-topo">
-        Atacado a partir de {ATACADO_MINIMO} peças com <strong>entrega grátis</strong> · Pedido mínimo {PEDIDO_MINIMO} peças · Enviamos para todo o Brasil
+        Pedido mínimo de {PEDIDO_MINIMO} peças. A partir de {ATACADO_MINIMO}, preço de atacado e <strong>entrega grátis</strong> para todo o Brasil.
       </div>
       <div className="banner">
         <Link href="/" aria-label="Modas Escobar – página inicial">
@@ -56,11 +57,12 @@ export function Cabecalho() {
               <a className="link-whats" href={linkWhats('Oi, Anselmo! Vim pelo site da Modas Escobar.')} target="_blank" rel="noreferrer">
                 <IconeWhats /> {LOJA.whatsappTexto}
               </a>
-              <button className="btn btn-vinho" onClick={s.abrir}>
-                <IconeSacola /> Sacola ({s.totais.pecas})
+              <button className="btn btn-vinho botao-sacola" onClick={s.abrir}>
+                <IconeSacola /> Sacola <span className="contador">{s.totais.pecas}</span>
               </button>
             </div>
           </div>
+          <div className="cab-linha2">
           <nav className="cats" aria-label="Categorias">
             <button className={!s.categoria ? 'ativa' : ''} onClick={() => { s.setCategoria(''); irParaVitrine(); }}>
               Tudo
@@ -71,9 +73,29 @@ export function Cabecalho() {
               </button>
             ))}
           </nav>
+          <BarraSacola />
+          </div>
         </div>
       </header>
     </>
+  );
+}
+
+// Fita da sacola: no computador fica no cabeçalho; no celular, presa embaixo da tela com o botão da sacola.
+function BarraSacola() {
+  const s = useSacola();
+  return (
+    <div className="barra-sacola">
+      <div className="barra-linha">
+        <button className="barra-fita" onClick={s.abrir} aria-label="Abrir a sacola">
+          <Fita pecas={s.totais.pecas} />
+        </button>
+        <button className="btn btn-vinho barra-botao" onClick={s.abrir}>
+          <IconeSacola /> <span className="contador">{s.totais.pecas}</span>
+          <span className="sr">peças na sacola</span>
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -81,15 +103,22 @@ export function Rodape() {
   return (
     <footer className="rodape" id="contato">
       <div className="wrap">
-        <div>
-          <strong>Modas Escobar</strong>
-          <br />
-          {LOJA.empresa} · CNPJ {LOJA.cnpj}
+        <div className="rodape-marca">
+          <img src="/logo.svg" alt="" width="48" height="48" />
+          <div>
+            <strong>Modas Escobar</strong>
+            <span>{LOJA.empresa}, CNPJ {LOJA.cnpj}</span>
+          </div>
         </div>
         <div>
-          {LOJA.endereco} · {LOJA.bairro}
+          {LOJA.endereco}
           <br />
-          WhatsApp <a href={linkWhats()} style={{ color: '#fff' }}>{LOJA.whatsappTexto}</a>
+          {LOJA.bairro}
+        </div>
+        <div>
+          WhatsApp <a href={linkWhats()}>{LOJA.whatsappTexto}</a>
+          <br />
+          Entregas em ônibus, excursões e transportadoras
         </div>
       </div>
     </footer>

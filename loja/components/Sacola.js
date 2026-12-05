@@ -1,8 +1,9 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { brl, calcularTotais, mensagemRegra, PEDIDO_MINIMO } from '@/lib/regras';
+import { brl, calcularTotais, PEDIDO_MINIMO } from '@/lib/regras';
 import { Quantidade } from './Quantidade';
+import { Fita } from './Fita';
 
 const Ctx = createContext(null);
 export const useSacola = () => useContext(Ctx);
@@ -134,19 +135,23 @@ function Gaveta() {
       <div className="gaveta-fundo" onClick={s.fechar} />
       <aside className="gaveta" role="dialog" aria-label="Sua sacola">
         <div className="gaveta-topo">
-          <strong style={{ fontSize: 18 }}>Sua sacola ({s.totais.pecas} peças)</strong>
+          <h2 className="gaveta-titulo">Sua sacola</h2>
           <button className="x" onClick={s.fechar} aria-label="Fechar sacola">×</button>
         </div>
         <div className="gaveta-lista">
           <AvisosEstoque />
-          {s.linhas.length === 0 && <p style={{ color: '#555', padding: '24px 0' }}>Sua sacola está vazia.</p>}
+          {s.linhas.length === 0 && (
+            <p className="sacola-vazia">
+              Sua sacola está vazia. Escolha as peças no estoque: o pedido mínimo é de {PEDIDO_MINIMO} peças, e pode misturar modelos.
+            </p>
+          )}
           {s.linhas.map((l) => (
             <LinhaSacola key={l.id} linha={l} />
           ))}
         </div>
         <div className="gaveta-rodape">
-          <span className="aviso">{mensagemRegra(s.totais.pecas)}</span>
-          <div className="linha-total"><span>Peças</span><span>{brl(s.totais.subtotal)}</span></div>
+          <Fita pecas={s.totais.pecas} />
+          <div className="linha-total"><span>{s.totais.pecas} {s.totais.pecas === 1 ? 'peça' : 'peças'}</span><span>{brl(s.totais.subtotal)}</span></div>
           <div className="linha-total"><span>Entrega</span><span>{s.totais.frete ? brl(s.totais.frete) : 'Grátis'}</span></div>
           <div className="linha-total grande"><span>Total</span><span>{brl(s.totais.total)}</span></div>
           <Link
@@ -186,7 +191,7 @@ export function LinhaSacola({ linha }) {
       {p.fotos[0] ? <img className="mini" src={p.fotos[0]} alt="" /> : <div className="mini" />}
       <div className="info">
         <strong>{p.nome}</strong>
-        {p.descricao && <span style={{ color: '#555' }}>{p.descricao}</span>}
+        {p.descricao && <span className="info-sub">{p.descricao}</span>}
         <span>
           {linha.qtd} × {brl(p.preco)} = <b>{brl(linha.qtd * p.preco)}</b>
         </span>

@@ -20,13 +20,13 @@ export function Vitrine({ iniciais }) {
       (!termo || normal(`${p.nome} ${p.descricao} ${p.variacao} ${p.categoria}`).includes(termo))
   );
   return (
-    <section id="estoque" className="secao wrap" style={{ scrollMarginTop: 140 }}>
+    <section id="estoque" className="secao wrap vitrine">
       <div className="secao-topo">
         <div>
-          <h2>{s.categoria || 'Em estoque agora'}</h2>
-          <span style={{ fontSize: 14, color: '#555' }}>
-            {lista.length} {lista.length === 1 ? 'modelo' : 'modelos'} · quantidades direto do estoque. Pagou, a peça sai do estoque na hora.
-          </span>
+          <h2 className="titulo-secao">{s.categoria || 'Em estoque agora'}</h2>
+          <p className="secao-sub">
+            {lista.length} {lista.length === 1 ? 'modelo' : 'modelos'}, com a quantidade direto do estoque. Pagou, a peça sai do estoque na hora.
+          </p>
         </div>
         <span className="aovivo">Estoque ao vivo</span>
       </div>
@@ -49,13 +49,18 @@ export function Vitrine({ iniciais }) {
 }
 
 // Quantas peças ainda tem no estoque, bem à vista no cartão.
-export function Restam({ n, grande }) {
+export function Restam({ n, grande, curto }) {
   const poucas = n <= 10;
-  return (
-    <span className={`restam${poucas ? ' poucas' : ''}${grande ? ' grande' : ''}`}>
-      {poucas ? `Últimas ${n} ${n === 1 ? 'peça' : 'peças'} no estoque` : `Restam ${n.toLocaleString('pt-BR')} peças no estoque`}
-    </span>
-  );
+  const peca = n === 1 ? 'peça' : 'peças';
+  const texto = poucas
+    ? curto ? `Últimas ${n}` : `Últimas ${n} ${peca} no estoque`
+    : curto ? `${n.toLocaleString('pt-BR')} no estoque` : `Restam ${n.toLocaleString('pt-BR')} peças no estoque`;
+  return <span className={`restam${poucas ? ' poucas' : ''}${grande ? ' grande' : ''}`}>{texto}</span>;
+}
+
+// Preço numa etiqueta de arara, com o furo do barbante.
+export function Etiqueta({ valor, grande }) {
+  return <span className={`etiqueta${grande ? ' grande' : ''}`}>{brl(valor)}</span>;
 }
 
 export function FotoOuMarca({ src, alt }) {
@@ -74,20 +79,22 @@ function Card({ p }) {
   const naSacola = s.itens[p.id] || 0;
   const livre = p.disponivel - naSacola;
   return (
-    <div className="card">
+    <article className="card">
       <Link href={`/produto/${p.id}`} className="card-foto">
         <FotoOuMarca src={p.fotos[0]} alt={p.nome} />
-        <span className="selo">{p.disponivel} em estoque</span>
-        {p.video && <span className="selo selo-video">▶ Vídeo</span>}
+        {p.video && <span className="selo-video">▶ Vídeo</span>}
+        {naSacola > 0 && <span className="selo-sacola">{naSacola} na sacola</span>}
       </Link>
-      <div>
+      <div className="card-texto">
         <Link href={`/produto/${p.id}`} className="card-nome">{p.nome}</Link>
         {subtitulo(p) && <div className="card-sub">{subtitulo(p)}</div>}
       </div>
-      <span className="preco">{brl(p.preco)}</span>
-      <Restam n={p.disponivel} />
+      <div className="card-preco">
+        <Etiqueta valor={p.preco} />
+        <Restam n={p.disponivel} curto />
+      </div>
       <div className="add-linha">
-        <Quantidade valor={qtd} min={1} max={Math.max(1, livre)} onChange={setQtd} />
+        <Quantidade valor={qtd} min={1} max={Math.max(1, livre)} onChange={setQtd} rotulo={`Quantidade de ${p.nome}`} />
         <button
           className="btn btn-borda"
           disabled={livre <= 0}
@@ -100,7 +107,6 @@ function Card({ p }) {
           {livre <= 0 ? 'Tudo na sacola' : 'Adicionar'}
         </button>
       </div>
-      {naSacola > 0 && <span style={{ fontSize: 13, color: '#1c6b3a', fontWeight: 600 }}>{naSacola} na sacola</span>}
-    </div>
+    </article>
   );
 }

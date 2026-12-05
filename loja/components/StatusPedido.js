@@ -56,7 +56,7 @@ export function StatusPedido({ id }) {
       <span className="sobrelinha">Pedido {p.id}</span>
       {p.status === 'aguardando' && (
         <>
-          <h1 style={{ margin: 0 }}>Suas peças estão reservadas</h1>
+          <h1 className="titulo-pagina">Suas peças estão reservadas</h1>
           <p style={{ margin: 0, color: '#444', lineHeight: 1.6 }}>
             Reservadas até <b>{hora(p.reservaAte)}</b>. Pague dentro desse prazo para garantir as peças.
             {p.pagamentoUrl ? ' Assim que o pagamento for aprovado, esta página muda sozinha.' : ''}
@@ -72,13 +72,13 @@ export function StatusPedido({ id }) {
       )}
       {['pago', 'separado', 'enviado'].includes(p.status) && (
         <>
-          <h1 style={{ margin: 0 }}>Pagamento confirmado. Obrigado!</h1>
+          <h1 className="titulo-pagina">Pagamento confirmado. Obrigado!</h1>
           <span className="aviso aviso-ok">{STATUS[p.status]}. Vamos separar e enviar pelo {p.cliente.entrega?.toLowerCase() || 'meio combinado'}.</span>
         </>
       )}
       {p.status === 'expirado' && (
         <>
-          <h1 style={{ margin: 0 }}>A reserva expirou</h1>
+          <h1 className="titulo-pagina">A reserva expirou</h1>
           <span className="aviso aviso-erro">O prazo de pagamento passou e as peças voltaram para o estoque. Se já pagou, chame no WhatsApp.</span>
         </>
       )}
