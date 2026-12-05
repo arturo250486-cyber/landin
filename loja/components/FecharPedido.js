@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useSacola, LinhaSacola } from './Sacola';
+import { useSacola, LinhaSacola, AvisosEstoque } from './Sacola';
 import { brl, mensagemRegra, PEDIDO_MINIMO, FORMAS_ENTREGA } from '@/lib/regras';
 
 export function FecharPedido() {
@@ -40,6 +40,7 @@ export function FecharPedido() {
   if (s.linhas.length === 0)
     return (
       <div className="vazio-msg">
+        <AvisosEstoque />
         Sua sacola está vazia. <Link href="/#estoque" style={{ color: 'var(--vinho)', fontWeight: 600 }}>Ver o estoque</Link>
       </div>
     );
@@ -48,6 +49,7 @@ export function FecharPedido() {
     <div className="colunas">
       <div>
         <h1 style={{ marginTop: 0 }}>Sua sacola</h1>
+        <AvisosEstoque />
         {s.linhas.map((l) => (
           <LinhaSacola key={l.id} linha={l} />
         ))}

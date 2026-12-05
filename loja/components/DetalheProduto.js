@@ -8,7 +8,8 @@ import { brl, subtitulo, linkWhats, ATACADO_MINIMO, PEDIDO_MINIMO } from '@/lib/
 
 export function DetalheProduto({ inicial }) {
   const s = useSacola();
-  const p = s.porId[inicial.id] || inicial;
+  // Depois que o estoque ao vivo carrega, peça que sumiu da lista esgotou.
+  const p = s.produtos ? s.porId[inicial.id] || { ...inicial, disponivel: 0 } : inicial;
   const midias = [...p.fotos.map((src) => ({ tipo: 'foto', src })), ...(p.video ? [{ tipo: 'video', src: p.video }] : [])];
   const [atual, setAtual] = useState(0);
   const [qtd, setQtd] = useState(1);

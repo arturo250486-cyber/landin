@@ -155,17 +155,26 @@ export function liberarReserva(pedidoId) {
 }
 
 // Pagamento confirmado: tira as peças do estoque (uma vez só por pedido).
-export function darBaixa(pedidoId, itens) {
-  return mudarEstoque((doc) => {
+// Se a reserva já tinha vencido e outra pessoa levou as peças, devolve a lista do que faltou.
+export async function darBaixa(pedidoId, itens) {
+  let faltas = [];
+  await mudarEstoque((doc) => {
     if (doc.baixas[pedidoId]) return undefined;
+    faltas = [];
+    const tinhaReserva = Boolean(doc.reservas[pedidoId]);
+    delete doc.reservas[pedidoId];
+    const reservado = reservadoPor(doc);
     for (const i of itens) {
       const p = doc.produtos.find((x) => x.id === i.id);
-      if (p) p.estoque -= i.qtd;
+      if (!p) continue;
+      const livre = p.estoque - (reservado[p.id] || 0);
+      if (!tinhaReserva && i.qtd > livre) faltas.push(`${p.nome}: faltaram ${i.qtd - Math.max(0, livre)}`);
+      p.estoque = Math.max(0, p.estoque - i.qtd);
     }
-    delete doc.reservas[pedidoId];
     doc.baixas[pedidoId] = Date.now();
     return doc;
   });
+  return faltas;
 }
 
 // Pedido pago e depois cancelado: devolve as peças ao estoque (uma vez só).

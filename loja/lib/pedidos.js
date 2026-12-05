@@ -115,13 +115,14 @@ export async function confirmarPagamento(id, info = {}) {
   const pedido = await lerPedido(id);
   if (!pedido) throw new ErroLoja('Pedido não encontrado.', 404);
   if (['pago', 'separado', 'enviado'].includes(pedido.status)) return pedido;
-  await darBaixa(id, pedido.itens);
+  const faltas = await darBaixa(id, pedido.itens);
   const pago = await mudarPedido(id, (p) => {
     if (['pago', 'separado', 'enviado'].includes(p.status)) return undefined;
     p.status = 'pago';
     p.pagoEm = Date.now();
     p.pagamento = { ...p.pagamento, ...info };
     if (pedido.status === 'cancelado') p.observacaoInterna = 'Pago depois de cancelado: confira.';
+    if (faltas.length) p.observacaoInterna = `Pago depois do prazo da reserva e faltou peça no estoque (${faltas.join('; ')}). Combine com a cliente.`;
     p.historico = [...(p.historico || []), { em: Date.now(), status: 'pago' }];
     return p;
   });

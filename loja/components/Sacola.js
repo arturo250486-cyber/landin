@@ -15,6 +15,7 @@ export function SacolaProvider({ children }) {
   const [aberta, setAberta] = useState(false);
   const [busca, setBusca] = useState('');
   const [categoria, setCategoria] = useState('');
+  const [avisos, setAvisos] = useState([]);
 
   useEffect(() => {
     try {
@@ -37,12 +38,45 @@ export function SacolaProvider({ children }) {
     } catch {}
   }, []);
 
-  // Estoque ao vivo: atualiza a cada 15 segundos enquanto a página estiver aberta.
+  // Estoque ao vivo: atualiza a cada 10 segundos enquanto a página estiver aberta
+  // e na hora em que a pessoa volta para a aba do site.
   useEffect(() => {
     carregar();
-    const t = setInterval(() => document.visibilityState === 'visible' && carregar(), 15000);
-    return () => clearInterval(t);
+    const t = setInterval(() => document.visibilityState === 'visible' && carregar(), 10000);
+    const voltou = () => document.visibilityState === 'visible' && carregar();
+    document.addEventListener('visibilitychange', voltou);
+    window.addEventListener('focus', voltou);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', voltou);
+      window.removeEventListener('focus', voltou);
+    };
   }, [carregar]);
+
+  // A sacola acompanha o estoque: peça que esgotou sai da sacola e quantidade acima do disponível baixa,
+  // com um aviso para a cliente.
+  useEffect(() => {
+    if (!produtos) return;
+    const mapa = Object.fromEntries(produtos.map((p) => [p.id, p]));
+    const novo = {};
+    const msgs = [];
+    for (const [id, qtd] of Object.entries(itens)) {
+      const p = mapa[id];
+      if (!p || p.disponivel <= 0) {
+        msgs.push(p ? `${p.nome} esgotou e saiu da sua sacola.` : 'Uma peça da sua sacola esgotou e saiu da sacola.');
+        continue;
+      }
+      if (qtd > p.disponivel) {
+        msgs.push(`${p.nome}: só restam ${p.disponivel}. Ajustamos a sua sacola.`);
+        novo[id] = p.disponivel;
+      } else novo[id] = qtd;
+    }
+    if (msgs.length) {
+      gravar(novo);
+      setAvisos((a) => [...a, ...msgs].slice(-5));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [produtos]);
 
   const porId = useMemo(() => Object.fromEntries((produtos || []).map((p) => [p.id, p])), [produtos]);
 
@@ -77,6 +111,7 @@ export function SacolaProvider({ children }) {
     definir, adicionar, limpar,
     aberta, abrir: () => setAberta(true), fechar: () => setAberta(false),
     busca, setBusca, categoria, setCategoria,
+    avisos, limparAvisos: () => setAvisos([]),
   };
 
   return (
@@ -103,6 +138,7 @@ function Gaveta() {
           <button className="x" onClick={s.fechar} aria-label="Fechar sacola">×</button>
         </div>
         <div className="gaveta-lista">
+          <AvisosEstoque />
           {s.linhas.length === 0 && <p style={{ color: '#555', padding: '24px 0' }}>Sua sacola está vazia.</p>}
           {s.linhas.map((l) => (
             <LinhaSacola key={l.id} linha={l} />
@@ -125,6 +161,19 @@ function Gaveta() {
         </div>
       </aside>
     </>
+  );
+}
+
+export function AvisosEstoque() {
+  const s = useSacola();
+  if (!s.avisos.length) return null;
+  return (
+    <div className="aviso aviso-erro" style={{ display: 'flex', flexDirection: 'column', gap: 4, margin: '12px 0' }}>
+      {s.avisos.map((a, i) => (
+        <span key={i}>{a}</span>
+      ))}
+      <button className="link-mini" style={{ alignSelf: 'flex-start' }} onClick={s.limparAvisos}>Entendi</button>
+    </div>
   );
 }
 
