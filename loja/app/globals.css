@@ -36,7 +36,7 @@ h1, h2, h3, .marca, .titulo { font-family: 'Cinzel', Georgia, serif; font-weight
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 
 /* ---------- Faixa de cima: endereço e envio ---------- */
-.faixa-topo { background: var(--vinho-escuro); color: var(--creme); font-size: 13px; border-bottom: 1px solid rgba(200,164,93,.35); }
+.faixa-topo { background: var(--fundo-escuro); color: var(--fundo-2); font-size: 13px; border-bottom: 1px solid rgba(200,164,93,.35); }
 .faixa-topo .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; }
 .faixa-topo span { display: inline-flex; align-items: center; gap: 6px; }
 .faixa-topo svg { color: var(--ouro); flex-shrink: 0; }
@@ -228,12 +228,12 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .contatos strong { display: block; color: var(--vinho); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
 
 /* ---------- Rodapé ---------- */
-.rodape { background: var(--vinho-escuro); color: #d9c9cf; font-size: 14px; line-height: 1.7; padding: 44px 0 30px; border-top: 3px solid var(--ouro); }
+.rodape { background: var(--fundo-escuro); color: var(--fundo-2); font-size: 14px; line-height: 1.7; padding: 44px 0 30px; border-top: 3px solid var(--ouro); }
 .rodape .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; }
 .rodape h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: .16em; color: var(--ouro); }
-.rodape a { color: var(--creme); text-decoration: none; }
+.rodape a { color: var(--fundo); text-decoration: none; }
 .rodape a:hover { color: var(--ouro-claro); }
-.rodape-fim { grid-column: 1 / -1; border-top: 1px solid rgba(200,164,93,.3); padding-top: 18px; font-size: 12.5px; color: #a8939b; text-align: center; }
+.rodape-fim { grid-column: 1 / -1; border-top: 1px solid rgba(200,164,93,.3); padding-top: 18px; font-size: 12.5px; color: var(--fundo-borda); text-align: center; }
 
 /* Botões fixos no celular: WhatsApp e sacola */
 .barra-fixa { display: none; }
