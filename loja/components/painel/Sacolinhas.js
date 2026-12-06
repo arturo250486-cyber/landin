@@ -294,7 +294,7 @@ export function Sacolinhas({ sac, produtos, agir }) {
               <strong style={{ fontSize: 18 }}>{c.nome}</strong>
               <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <strong style={{ fontSize: 18 }}>{brl(tot)}</strong>
-                <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', background: '#F28BB3', color: '#5E1036', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: aberta ? 'rotate(180deg)' : 'none' }}>▾</span>
+                <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', background: '#788da6', color: '#2a3a4f', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: aberta ? 'rotate(180deg)' : 'none' }}>▾</span>
               </span>
             </button>
             <div style={st.linha}>

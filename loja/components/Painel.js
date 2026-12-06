@@ -41,12 +41,12 @@ const estilo = {
   abas: { display: 'flex', gap: 6, overflowX: 'auto', borderBottom: '1px solid #eaeaea', marginBottom: 18 },
   aba: (ativa) => ({
     border: 0, background: 'none', padding: '12px 14px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
-    borderBottom: ativa ? '3px solid #A3215F' : '3px solid transparent', color: ativa ? '#A3215F' : '#111',
+    borderBottom: ativa ? '3px solid #35465d' : '3px solid transparent', color: ativa ? '#35465d' : '#111',
   }),
   linha: { display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid #f0f0f0' },
-  mini: { width: 48, height: 64, objectFit: 'cover', borderRadius: 4, background: '#F6ECF0', flexShrink: 0 },
+  mini: { width: 48, height: 64, objectFit: 'cover', borderRadius: 4, background: '#eef1f5', flexShrink: 0 },
   chip: (ativo) => ({
-    border: '1px solid ' + (ativo ? '#A3215F' : '#ddd'), background: ativo ? '#A3215F' : '#fff', color: ativo ? '#fff' : '#111',
+    border: '1px solid ' + (ativo ? '#35465d' : '#ddd'), background: ativo ? '#35465d' : '#fff', color: ativo ? '#fff' : '#111',
     borderRadius: 999, padding: '6px 12px', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
   }),
   selo: (cor) => ({ background: cor, color: '#fff', borderRadius: 999, padding: '3px 10px', fontSize: 12, fontWeight: 700 }),
@@ -115,7 +115,7 @@ export function Painel() {
 
   return (
     <div style={{ background: '#fff', minHeight: '100vh' }}>
-      <header style={{ background: '#6E1340', color: '#fff' }}>
+      <header style={{ background: '#35465d', color: '#fff' }}>
         <div style={{ ...estilo.pagina, paddingBottom: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
             <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#fff' }}>
@@ -124,7 +124,7 @@ export function Painel() {
             </a>
             <span style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <a href="/" style={{ color: '#fff', fontSize: 14, fontWeight: 600 }}>Ver loja</a>
-              <button className="link-mini" style={{ color: '#F7BCD6' }} onClick={() => api('/api/painel/sessao', { method: 'DELETE' }).then(verSessao)}>Sair</button>
+              <button className="link-mini" style={{ color: '#b4c1d0' }} onClick={() => api('/api/painel/sessao', { method: 'DELETE' }).then(verSessao)}>Sair</button>
             </span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, padding: '18px 0 14px', borderBottom: '1px dashed rgba(255,255,255,.35)' }}>
@@ -147,7 +147,7 @@ export function Painel() {
                 style={{ border: 0, background: 'none', color: '#fff', opacity: aba === k ? 1 : 0.75, padding: '12px 12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', borderBottom: aba === k ? '3px solid #fff' : '3px solid transparent', fontSize: 15 }}
               >
                 {t}
-                {n ? <span style={{ marginLeft: 6, background: '#fff', color: '#6E1340', borderRadius: 999, padding: '1px 7px', fontSize: 12 }}>{n}</span> : null}
+                {n ? <span style={{ marginLeft: 6, background: '#fff', color: '#35465d', borderRadius: 999, padding: '1px 7px', fontSize: 12 }}>{n}</span> : null}
               </button>
             ))}
           </nav>
@@ -354,7 +354,7 @@ function Estoque({ modo = 'todos', agir, nomesClientes }) {
       {lista.map((p) => (
         <div key={p.id} style={{ ...estilo.linha, borderBottom: '1px solid #f0f0f0', opacity: p.ativo ? 1 : 0.55 }}>
           <button onClick={() => setEditando(p)} aria-label={`Editar ${p.nome}`} style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 1, minWidth: 0, background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer' }}>
-            {p.fotosUrl[0] ? <img src={p.fotosUrl[0]} alt="" style={estilo.mini} /> : <div style={{ ...estilo.mini, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#A3215F' }}>sem foto</div>}
+            {p.fotosUrl[0] ? <img src={p.fotosUrl[0]} alt="" style={estilo.mini} /> : <div style={{ ...estilo.mini, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, color: '#35465d' }}>sem foto</div>}
             <span style={{ flex: 1, minWidth: 0 }}>
               <strong style={{ display: 'block' }}>{p.nome}</strong>
               <span style={{ fontSize: 13, color: '#555' }}>{[p.descricao, p.variacao].filter(Boolean).join(' · ') || p.categoria}</span>
@@ -769,7 +769,7 @@ function Config() {
         </span>
       )}
       <ol style={{ margin: 0, paddingLeft: 20, fontSize: 14, lineHeight: 1.7, color: '#333' }}>
-        <li>Entre em <a href="https://www.mercadopago.com.br/developers/panel/app" target="_blank" rel="noreferrer" style={{ color: '#A3215F' }}>mercadopago.com.br/developers</a> com a sua conta.</li>
+        <li>Entre em <a href="https://www.mercadopago.com.br/developers/panel/app" target="_blank" rel="noreferrer" style={{ color: '#35465d' }}>mercadopago.com.br/developers</a> com a sua conta.</li>
         <li>Toque em <b>Criar aplicação</b> (nome: Modas Escobar; tipo: pagamentos online, Checkout Pro).</li>
         <li>Abra <b>Credenciais de produção</b> e copie o <b>Access Token</b> (começa com APP_USR-).</li>
         <li>Cole aqui embaixo e salve. Ninguém mais vê esse código.</li>

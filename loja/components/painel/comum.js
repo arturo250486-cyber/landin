@@ -59,15 +59,15 @@ export function whatsSemNumero(texto) {
 }
 
 export const cor = {
-  vinho: '#A3215F',
+  vinho: '#35465d',
   ok: '#1E6B47',
   okSoft: '#E2F1E8',
   warn: '#8A5300',
   warnSoft: '#FAEBD3',
   bad: '#B3261E',
   badSoft: '#FBE3E1',
-  acc: '#A3215F',
-  accSoft: '#F6E1EA',
+  acc: '#35465d',
+  accSoft: '#dfe5eb',
 };
 
 export function Pill({ tipo = 'acc', children }) {
@@ -96,5 +96,5 @@ export const st = {
   }),
   peq: { border: '1px solid #ccc', background: '#fff', borderRadius: 999, padding: '8px 14px', fontSize: 13, fontWeight: 600, cursor: 'pointer', minHeight: 40 },
   titulo: { fontSize: 18, margin: '18px 0 10px', display: 'flex', alignItems: 'center', gap: 8 },
-  hist: { width: '100%', display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'space-between', border: '1px dashed #d8c3cd', background: '#fbf6f8', borderRadius: 10, padding: '12px 16px', cursor: 'pointer', fontWeight: 700, fontSize: 15 },
+  hist: { width: '100%', display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'space-between', border: '1px dashed #b4c1d0', background: '#f3f5f7', borderRadius: 10, padding: '12px 16px', cursor: 'pointer', fontWeight: 700, fontSize: 15 },
 };

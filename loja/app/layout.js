@@ -7,7 +7,7 @@ export const metadata = {
     'Confecções Escobar: roupa feminina no atacado e varejo para lojistas e revendedoras. Estoque ao vivo, pedido mínimo de 10 peças, entrega grátis a partir de 50 peças.',
 };
 
-export const viewport = { themeColor: '#4B1026' };
+export const viewport = { themeColor: '#35465d' };
 
 export default function RootLayout({ children }) {
   return (

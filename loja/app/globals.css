@@ -1,16 +1,16 @@
 /* Identidade visual "Escobar Royale": boutique francesa, rococó Luís XV. */
 :root {
-  --vinho: #4b1026; /* vinho imperial */
-  --bordo: #711d3d;
+  --vinho: #35465d; /* azul (antes vinho) */
+  --bordo: #4a5f7c;
   --ouro: #c8a45d; /* dourado antigo */
   --ouro-claro: #e6cf8f;
   --ouro-escuro: #8f6c2c;
   --creme: #f5ede4;
   --marfim: #fffdf9;
-  --vinho-escuro: #25151b;
+  --vinho-escuro: #1f2a38;
   --whats: #128c4b;
   --rosa: #dfe5eb; /* fundo dos avisos (mantido o nome antigo para o painel) */
-  --tinta: #25151b;
+  --tinta: #1f2a38;
   --cinza: #35465d;
   --linha: #b4c1d0;
   --fundo-cinza: #dfe5eb;
@@ -43,11 +43,11 @@ h1, h2, h3, .marca, .titulo { font-family: 'Cinzel', Georgia, serif; font-weight
 .faixa-topo strong { color: var(--ouro-claro); font-weight: 700; }
 
 /* ---------- Cabeçalho vinho ---------- */
-.cabecalho { position: sticky; top: 0; z-index: 20; background: var(--vinho); color: var(--creme); box-shadow: 0 6px 18px -10px rgba(37,21,27,.7); }
+.cabecalho { position: sticky; top: 0; z-index: 20; background: var(--vinho); color: var(--creme); box-shadow: 0 6px 18px -10px rgba(31,42,56,.7); }
 .cabecalho::after { content: ''; display: block; height: 3px; background: var(--borda-ouro); }
 .cab-linha { display: flex; align-items: center; gap: 14px 24px; padding: 12px 0; }
 .logo { display: flex; align-items: center; text-decoration: none; color: var(--ouro); flex-shrink: 0; }
-.medalhao { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ouro); background: radial-gradient(circle at 50% 35%, #6a1a3a, var(--vinho-escuro)); box-shadow: 0 0 0 1.5px var(--ouro), 0 0 0 4px var(--vinho), 0 0 0 5px rgba(200,164,93,.6); flex-shrink: 0; }
+.medalhao { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ouro); background: radial-gradient(circle at 50% 35%, #4d6283, var(--vinho-escuro)); box-shadow: 0 0 0 1.5px var(--ouro), 0 0 0 4px var(--vinho), 0 0 0 5px rgba(200,164,93,.6); flex-shrink: 0; }
 .logomarca { display: inline-flex; align-items: center; gap: 14px; }
 .logomarca-nome { display: flex; flex-direction: column; line-height: 1; }
 .logomarca-nome strong { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 28px; letter-spacing: .06em; color: var(--ouro); text-transform: uppercase; background: linear-gradient(180deg, #f3e2a9, #c8a45d 55%, #a6823c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -86,7 +86,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .cats button.ativa { color: var(--ouro); border-bottom-color: var(--ouro); }
 
 /* ---------- Banner principal ---------- */
-.hero { position: relative; color: var(--creme); background: radial-gradient(ellipse at 75% 30%, #5e1532 0%, var(--vinho) 40%, var(--vinho-escuro) 100%); overflow: hidden; }
+.hero { position: relative; color: var(--creme); background: radial-gradient(ellipse at 75% 30%, #46597a 0%, var(--vinho) 40%, var(--vinho-escuro) 100%); overflow: hidden; }
 .hero::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(200,164,93,.45); box-shadow: inset 0 0 0 4px var(--vinho-escuro), inset 0 0 0 5px rgba(200,164,93,.25); pointer-events: none; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 56px; padding-bottom: 60px; }
 .hero-texto { display: flex; flex-direction: column; gap: 14px; }
@@ -126,7 +126,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .regra-simples { background: var(--fundo-2); color: var(--tinta); border: 1px solid var(--ouro); }
 .regra-simples .rotulo { color: var(--bordo); }
 .regra-simples .numero { color: var(--vinho); }
-.regra-destaque { background: radial-gradient(ellipse at 50% 0%, #6a1a3a, var(--vinho) 60%); color: var(--marfim); border: 1px solid var(--ouro); box-shadow: 0 14px 30px -14px rgba(75,16,38,.7); }
+.regra-destaque { background: radial-gradient(ellipse at 50% 0%, #4d6283, var(--vinho) 60%); color: var(--marfim); border: 1px solid var(--ouro); box-shadow: 0 14px 30px -14px rgba(53,70,93,.7); }
 .regra-destaque .rotulo { color: var(--ouro-claro); }
 .regra-destaque .numero { color: var(--ouro); }
 .regra-destaque .fita { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--borda-ouro); color: var(--vinho-escuro); font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; white-space: nowrap; }
@@ -147,7 +147,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .card-foto { display: block; text-decoration: none; }
 
 /* Moldura de ouro (imagem com centro vazado, proporção 4:5) por cima da foto. */
-.moldura { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; filter: drop-shadow(0 10px 14px rgba(37,21,27,.28)); }
+.moldura { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; filter: drop-shadow(0 10px 14px rgba(31,42,56,.28)); }
 .moldura-tela { position: absolute; left: 11.9%; right: 12%; top: 9.7%; bottom: 9.3%; overflow: hidden; background: var(--fundo-2); }
 .moldura-tela picture { display: contents; }
 .moldura-tela img, .moldura-tela video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
@@ -162,9 +162,9 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .slide > a { display: block; width: 100%; height: 100%; }
 .slide picture { display: contents; }
 .slide img, .slide video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-.slide video { background: #120a0d; }
+.slide video { background: #0f151d; }
 .slide video.video-inteiro { object-fit: contain; }
-.seta { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ouro); background: rgba(37,21,27,.72); color: var(--ouro-claro); font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.seta { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ouro); background: rgba(31,42,56,.72); color: var(--ouro-claro); font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; cursor: pointer; opacity: 0; transition: opacity .2s; }
 .seta-esq { left: 8px; }
 .seta-dir { right: 8px; }
 .galeria-moldura:hover .seta, .galeria-detalhe .seta, .seta:focus-visible { opacity: 1; }
@@ -178,7 +178,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .dica-deslize { flex-basis: 100%; text-align: center; font-size: 13px; color: var(--cinza); margin-top: 2px; }
 .card-foto { display: block; text-decoration: none; }
 
-.sem-foto { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ouro-claro); font-family: 'Cinzel', Georgia, serif; font-size: 14px; background: radial-gradient(circle, #5e1532, var(--vinho-escuro)); }
+.sem-foto { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ouro-claro); font-family: 'Cinzel', Georgia, serif; font-size: 14px; background: radial-gradient(circle, #46597a, var(--vinho-escuro)); }
 .selo { position: absolute; left: 6px; bottom: 6px; z-index: 1; background: rgba(255,253,249,.94); color: var(--vinho); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 2px; }
 .selo-video { left: auto; right: 6px; background: var(--vinho-escuro); color: var(--ouro-claro); }
 .card-info { text-align: center; display: flex; flex-direction: column; gap: 3px; padding-top: 4px; }
@@ -204,7 +204,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .bloco p { margin: 0; font-size: 16px; line-height: 1.65; }
 .bloco-claro { background: var(--fundo); border: 1px solid var(--ouro); }
 .bloco-claro h2 { color: var(--vinho); }
-.bloco-vinho { background: radial-gradient(ellipse at 80% 0%, #6a1a3a, var(--vinho) 60%); color: var(--marfim); border: 1px solid var(--ouro); }
+.bloco-vinho { background: radial-gradient(ellipse at 80% 0%, #4d6283, var(--vinho) 60%); color: var(--marfim); border: 1px solid var(--ouro); }
 .bloco-vinho h2 { color: var(--ouro); }
 .bloco-vinho::before, .bloco-claro::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(200,164,93,.45); pointer-events: none; }
 .sobrelinha { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--bordo); }
@@ -239,8 +239,8 @@ input.busca { background: #fff; color: var(--tinta); border-color: var(--fundo-b
 .barra-fixa { display: none; }
 
 /* ---------- Sacola e formulários ---------- */
-.gaveta-fundo { position: fixed; inset: 0; background: rgba(37,21,27,.5); z-index: 40; }
-.gaveta { position: fixed; top: 0; right: 0; height: 100%; width: 420px; max-width: 100%; background: var(--fundo); z-index: 41; display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(37,21,27,.3); border-left: 3px solid var(--ouro); }
+.gaveta-fundo { position: fixed; inset: 0; background: rgba(31,42,56,.5); z-index: 40; }
+.gaveta { position: fixed; top: 0; right: 0; height: 100%; width: 420px; max-width: 100%; background: var(--fundo); z-index: 41; display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(31,42,56,.3); border-left: 3px solid var(--ouro); }
 .gaveta-topo { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--linha); background: var(--vinho); color: var(--ouro-claro); font-family: 'Cinzel', Georgia, serif; }
 .gaveta-topo .x { color: var(--ouro-claro); }
 .gaveta-lista { flex: 1; overflow-y: auto; padding: 6px 20px; }
