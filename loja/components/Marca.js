@@ -40,18 +40,24 @@ export function Logomarca({ size = 56, compacta = false }) {
   );
 }
 
+// Foto da peça. Fotos do Bull-Stok (/fotos/*.jpg) também têm versão WebP, que o navegador usa quando aceita.
+export function Foto({ src, alt = '', prioridade = false }) {
+  const webp = src.startsWith('/fotos/') && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : null;
+  return (
+    <picture>
+      {webp && <source srcSet={webp} type="image/webp" />}
+      <img src={src} alt={alt} loading={prioridade ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    </picture>
+  );
+}
+
 // Foto do produto dentro da moldura Luís XV (proporção 4:5, centro transparente).
-// Fotos do Bull-Stok (/fotos/*.jpg) também têm versão WebP, que o navegador usa quando aceita.
 export function MolduraFoto({ src, alt = '', prioridade = false, children }) {
-  const webp = src && src.startsWith('/fotos/') && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : null;
   return (
     <span className="moldura">
       <span className="moldura-tela">
         {src ? (
-          <picture>
-            {webp && <source srcSet={webp} type="image/webp" />}
-            <img src={src} alt={alt} loading={prioridade ? 'eager' : 'lazy'} decoding="async" />
-          </picture>
+          <Foto src={src} alt={alt} prioridade={prioridade} />
         ) : (
           <span className="sem-foto">
             <Medalhao size={56} />

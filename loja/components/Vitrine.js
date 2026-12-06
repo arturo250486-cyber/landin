@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSacola } from './Sacola';
 import { Quantidade } from './Quantidade';
 import { MolduraFoto } from './Marca';
+import { Galeria } from './Galeria';
 import { brl, subtitulo, linkWhats } from '@/lib/regras';
 
 function normal(t) {
@@ -75,11 +76,7 @@ function Card({ p, indice }) {
   const livre = p.disponivel - naSacola;
   return (
     <div className="card">
-      <Link href={`/produto/${p.id}`} className="card-foto" aria-label={p.nome}>
-        <FotoOuMarca src={p.fotos[0]} alt={p.nome} prioridade={indice < 4}>
-          {p.video && <span className="selo selo-video">▶ Vídeo</span>}
-        </FotoOuMarca>
-      </Link>
+      <Galeria fotos={p.fotos} video={p.video} alt={p.nome} prioridade={indice < 4} href={`/produto/${p.id}`} />
       <div className="card-info">
         <Link href={`/produto/${p.id}`} className="card-nome">{p.nome}</Link>
         {subtitulo(p) && <div className="card-sub">{subtitulo(p)}</div>}

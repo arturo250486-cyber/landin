@@ -1,3 +1,4 @@
+import { MAX_FOTOS } from '@/lib/video';
 import { randomBytes } from 'node:crypto';
 import { del } from '@vercel/blob';
 import { exigirLogin } from '@/lib/auth';
@@ -89,7 +90,7 @@ export async function POST(request) {
       }
       if (d.ativo !== undefined) p.ativo = Boolean(d.ativo);
       if (Array.isArray(d.fotos)) {
-        const novas = d.fotos.map(midiaValida).filter(Boolean).slice(0, 8);
+        const novas = d.fotos.map(midiaValida).filter(Boolean).slice(0, MAX_FOTOS);
         removidas.push(...(p.fotos || []).filter((f) => !novas.includes(f)));
         p.fotos = novas;
       }

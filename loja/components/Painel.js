@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { upload } from '@vercel/blob/client';
 import { brl, STATUS, linkWhats, calcularTotais } from '@/lib/regras';
 import { Quantidade } from './Quantidade';
+import { MAX_FOTOS, TIPOS_VIDEO, conferirVideo } from '@/lib/video';
 import { Sacolinhas, Lembretes, VendaSheet } from './painel/Sacolinhas';
 import { Financeiro } from './painel/Financeiro';
 import { Dre } from './painel/Dre';
@@ -35,6 +36,7 @@ function whatsCliente(numero, texto) {
 }
 
 const estilo = {
+  vaga: { width: 104, height: 130, borderRadius: 4, padding: 6, flexDirection: 'column', fontSize: 13, textAlign: 'center', lineHeight: 1.3 },
   pagina: { maxWidth: 1100, margin: '0 auto', padding: '16px 16px 80px' },
   abas: { display: 'flex', gap: 6, overflowX: 'auto', borderBottom: '1px solid #eaeaea', marginBottom: 18 },
   aba: (ativa) => ({
@@ -425,7 +427,8 @@ function nomeArquivo(nome, ext) {
 
 function Editor({ inicial, categorias, fechar, salvo }) {
   const [p, setP] = useState(() => ({ ...inicial, preco: String(inicial.preco ?? ''), estoque: String(inicial.estoque ?? ''), custo: inicial.custo ? String(inicial.custo).replace('.', ',') : '' }));
-  const [fotos, setFotos] = useState(() => (inicial.fotos || []).map((f, i) => ({ caminho: f, url: inicial.fotosUrl?.[i] })));
+  const fotosAntes = (inicial.fotos || []).length;
+  const [fotos, setFotos] = useState(() => (inicial.fotos || []).slice(0, MAX_FOTOS).map((f, i) => ({ caminho: f, url: inicial.fotosUrl?.[i] })));
   const [video, setVideo] = useState(() => (inicial.video ? { caminho: inicial.video, url: inicial.videoUrl } : null));
   const [entrada, setEntrada] = useState('');
   const [enviando, setEnviando] = useState('');
@@ -433,15 +436,16 @@ function Editor({ inicial, categorias, fechar, salvo }) {
   const campo = (k) => ({ value: p[k], onChange: (e) => setP({ ...p, [k]: e.target.value }) });
 
   async function enviarFotos(e) {
-    const arquivos = [...e.target.files];
+    const livres = MAX_FOTOS - fotos.length;
+    const arquivos = [...e.target.files].slice(0, Math.max(0, livres));
     e.target.value = '';
-    setErro('');
+    setErro(e.target.files?.length > livres ? `Cada peça tem até ${MAX_FOTOS} fotos.` : '');
     for (const [i, arq] of arquivos.entries()) {
       setEnviando(`Enviando foto ${i + 1} de ${arquivos.length}…`);
       try {
         const reduzida = await reduzirFoto(arq);
         const r = await upload(nomeArquivo(p.nome, 'jpg'), reduzida, { access: 'private', handleUploadUrl: '/api/painel/upload', contentType: reduzida.type || 'image/jpeg' });
-        setFotos((f) => [...f, { caminho: r.pathname, url: URL.createObjectURL(reduzida) }]);
+        setFotos((f) => [...f, { caminho: r.pathname, url: URL.createObjectURL(reduzida) }].slice(0, MAX_FOTOS));
       } catch (e2) {
         setErro(`Não foi possível enviar a foto: ${e2.message}`);
       }
@@ -455,11 +459,18 @@ function Editor({ inicial, categorias, fechar, salvo }) {
     if (!arq) return;
     setErro('');
     try {
-      const ext = arq.type === 'video/quicktime' ? 'mov' : arq.type === 'video/webm' ? 'webm' : 'mp4';
-      const r = await upload(nomeArquivo(p.nome, ext), arq, {
+      setEnviando('Conferindo o vídeo…');
+      const conferido = await conferirVideo(arq);
+      if (!conferido.ok) {
+        setErro(conferido.mensagem);
+        setEnviando('');
+        return;
+      }
+      // MP4, MOV e 3GP com H.264 são guardados como MP4, que abre em qualquer celular e navegador.
+      const r = await upload(nomeArquivo(p.nome, 'mp4'), arq, {
         access: 'private',
         handleUploadUrl: '/api/painel/upload',
-        contentType: arq.type || 'video/mp4',
+        contentType: 'video/mp4',
         multipart: arq.size > 10 * 1024 * 1024,
         onUploadProgress: ({ percentage }) => setEnviando(`Enviando vídeo… ${Math.round(percentage)}%`),
       });
@@ -552,37 +563,54 @@ function Editor({ inicial, categorias, fechar, salvo }) {
           </label>
 
           <div>
-            <strong style={{ fontSize: 14 }}>Fotos (a primeira é a capa)</strong>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
-              {fotos.map((f, i) => (
-                <div key={f.caminho} style={{ width: 96, display: 'grid', gap: 4 }}>
-                  <img src={f.url} alt="" style={{ width: 96, height: 128, objectFit: 'cover', borderRadius: 6 }} />
-                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <button className="link-mini" onClick={() => mover(i, -1)} aria-label="Mover para a esquerda">◀</button>
-                    <button className="link-mini" onClick={() => setFotos(fotos.filter((_, j) => j !== i))}>Tirar</button>
-                    <button className="link-mini" onClick={() => mover(i, 1)} aria-label="Mover para a direita">▶</button>
-                  </div>
-                </div>
-              ))}
-              <label className="btn btn-borda" style={{ width: 96, height: 128, borderRadius: 6, padding: 0, flexDirection: 'column', fontSize: 13, textAlign: 'center' }}>
-                + Fotos
-                <input type="file" accept="image/*" multiple onChange={enviarFotos} style={{ display: 'none' }} />
-              </label>
-            </div>
-          </div>
-          <div>
-            <strong style={{ fontSize: 14 }}>Vídeo</strong>
-            {video ? (
-              <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
-                <video src={video.url} controls playsInline style={{ width: 200, borderRadius: 6 }} />
-                <button className="link-mini" onClick={() => setVideo(null)}>Tirar vídeo</button>
-              </div>
-            ) : (
-              <label className="btn btn-borda" style={{ marginTop: 8 }}>
-                + Vídeo
-                <input type="file" accept="video/*" onChange={enviarVideo} style={{ display: 'none' }} />
-              </label>
+            <strong style={{ fontSize: 14 }}>Fotos e vídeo (no site, a cliente desliza o dedo para ver)</strong>
+            {fotosAntes > MAX_FOTOS && (
+              <span className="aviso" style={{ display: 'block', marginTop: 8 }}>
+                Esta peça tinha {fotosAntes} fotos. Ao salvar, ficam só estas {MAX_FOTOS}.
+              </span>
             )}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 8 }}>
+              {Array.from({ length: MAX_FOTOS }, (_, i) => {
+                const f = fotos[i];
+                const titulo = i === 0 ? 'Foto 1 (capa)' : `Foto ${i + 1}`;
+                if (!f) {
+                  if (i > fotos.length) return null;
+                  return (
+                    <label key={`vazio${i}`} className="btn btn-borda" style={estilo.vaga}>
+                      + {titulo}
+                      <input type="file" accept="image/*" multiple={fotos.length === 0} onChange={enviarFotos} style={{ display: 'none' }} />
+                    </label>
+                  );
+                }
+                return (
+                  <div key={f.caminho} style={{ width: 104, display: 'grid', gap: 4 }}>
+                    <img src={f.url} alt="" style={{ width: 104, height: 130, objectFit: 'cover', borderRadius: 4 }} />
+                    <span style={{ fontSize: 12, fontWeight: 700, textAlign: 'center' }}>{titulo}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                      {fotos.length > 1 ? (
+                        <button className="link-mini" onClick={() => mover(i, i === 0 ? 1 : -1)}>{i === 0 ? 'Trocar ▶' : '◀ Trocar'}</button>
+                      ) : <span />}
+                      <button className="link-mini" onClick={() => setFotos(fotos.filter((_, j) => j !== i))}>Tirar</button>
+                    </div>
+                  </div>
+                );
+              })}
+              {video ? (
+                <div style={{ width: 104, display: 'grid', gap: 4 }}>
+                  <video src={video.url} controls playsInline muted style={{ width: 104, height: 130, objectFit: 'cover', borderRadius: 4, background: '#000' }} />
+                  <span style={{ fontSize: 12, fontWeight: 700, textAlign: 'center' }}>Vídeo</span>
+                  <button className="link-mini" style={{ alignSelf: 'center' }} onClick={() => setVideo(null)}>Tirar vídeo</button>
+                </div>
+              ) : (
+                <label className="btn btn-borda" style={estilo.vaga}>
+                  + Vídeo
+                  <input type="file" accept={TIPOS_VIDEO} onChange={enviarVideo} style={{ display: 'none' }} />
+                </label>
+              )}
+            </div>
+            <span style={{ display: 'block', fontSize: 12.5, color: 'var(--cinza)', marginTop: 8, lineHeight: 1.5 }}>
+              Até {MAX_FOTOS} fotos e 1 vídeo. Vídeo em MP4, MOV ou 3GP, como os que você salva do WhatsApp.
+            </span>
           </div>
           {enviando && <span className="aviso">{enviando}</span>}
           {erro && <span className="aviso aviso-erro">{erro}</span>}
