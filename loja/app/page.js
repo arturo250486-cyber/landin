@@ -126,7 +126,7 @@ export default async function Inicio() {
             <div id="revender" className="bloco bloco-vinho">
               <span className="sobrelinha">Para quem quer empreender</span>
               <h2>Comece a revender com {PEDIDO_MINIMO} peças</h2>
-              <p style={{ color: 'var(--creme)' }}>
+              <p style={{ color: 'var(--cinza)' }}>
                 Não precisa ter loja. Comece com um pedido pequeno, venda pelo WhatsApp e Instagram e reponha os modelos que
                 mais saírem. A gente ajuda a escolher as primeiras peças.
               </p>
