@@ -37,7 +37,7 @@ export function DetalheProduto({ inicial }) {
           </div>
         )}
         {naSacola > 0 && <span style={{ color: 'var(--verde)', fontWeight: 700 }}>{naSacola} na sua sacola</span>}
-        <div className="caixa" style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--cinza)', background: 'var(--creme)', borderColor: 'var(--ouro)' }}>
+        <div className="caixa" style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--cinza)', background: 'var(--fundo-2)', borderColor: 'var(--ouro)' }}>
           Pedido mínimo de {PEDIDO_MINIMO} peças (pode misturar modelos). A partir de {ATACADO_MINIMO} peças, preço de atacado e
           entrega grátis.
         </div>
