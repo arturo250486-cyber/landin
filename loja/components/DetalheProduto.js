@@ -20,13 +20,16 @@ export function DetalheProduto({ inicial }) {
   return (
     <div className="colunas">
       <div className="galeria">
-        {!m && (
-          <div className="card-foto">
-            <FotoOuMarca />
-          </div>
+        {m?.tipo === 'video' ? (
+          <span className="moldura">
+            <span className="moldura-tela" style={{ zIndex: 3 }}>
+              <video className="principal" src={m.src} controls playsInline autoPlay muted loop />
+            </span>
+            <img className="moldura-svg" src="/moldura-luis-xv.svg" alt="" aria-hidden="true" />
+          </span>
+        ) : (
+          <FotoOuMarca src={m?.src} alt={p.nome} prioridade />
         )}
-        {m?.tipo === 'foto' && <img className="principal" src={m.src} alt={p.nome} />}
-        {m?.tipo === 'video' && <video className="principal" src={m.src} controls playsInline autoPlay muted loop />}
         {midias.length > 1 && (
           <div className="miniaturas">
             {midias.map((x, i) => (
@@ -40,8 +43,8 @@ export function DetalheProduto({ inicial }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Link href="/#estoque" className="link-mini">← Voltar ao estoque</Link>
         <span className="sobrelinha">{p.categoria}</span>
-        <h1 style={{ margin: 0, fontSize: 34, lineHeight: 1.1 }}>{p.nome}</h1>
-        {subtitulo(p) && <p style={{ margin: 0, fontSize: 17, color: '#444' }}>{subtitulo(p)}</p>}
+        <h1 className="produto-titulo">{p.nome}</h1>
+        {subtitulo(p) && <p style={{ margin: 0, fontSize: 17, color: 'var(--cinza)' }}>{subtitulo(p)}</p>}
         <span className="preco" style={{ fontSize: 30 }}>{brl(p.preco)}</span>
         {p.disponivel > 0 ? <Restam n={p.disponivel} grande /> : <span className="restam poucas grande">Esgotado</span>}
         <span className="aovivo">Estoque ao vivo: a quantidade muda na hora em que alguém compra</span>
@@ -53,12 +56,12 @@ export function DetalheProduto({ inicial }) {
             </button>
           </div>
         )}
-        {naSacola > 0 && <span style={{ color: '#1c6b3a', fontWeight: 600 }}>{naSacola} na sua sacola</span>}
-        <div className="caixa" style={{ fontSize: 14, lineHeight: 1.7, color: '#444' }}>
+        {naSacola > 0 && <span style={{ color: 'var(--verde)', fontWeight: 700 }}>{naSacola} na sua sacola</span>}
+        <div className="caixa" style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--cinza)', background: 'var(--creme)', borderColor: 'var(--ouro)' }}>
           Pedido mínimo de {PEDIDO_MINIMO} peças (pode misturar modelos). A partir de {ATACADO_MINIMO} peças, preço de atacado e
           entrega grátis.
         </div>
-        <a className="btn btn-borda" style={{ alignSelf: 'flex-start' }} href={linkWhats(`Oi, Anselmo! Tenho uma dúvida sobre a peça "${p.nome}".`)} target="_blank" rel="noreferrer">
+        <a className="btn btn-whats" style={{ alignSelf: 'flex-start' }} href={linkWhats(`Oi, Anselmo! Tenho uma dúvida sobre a peça "${p.nome}".`)} target="_blank" rel="noreferrer">
           Tirar dúvida no WhatsApp
         </a>
       </div>

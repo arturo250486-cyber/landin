@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useSacola } from './Sacola';
 import { Quantidade } from './Quantidade';
+import { MolduraFoto } from './Marca';
 import { brl, subtitulo, linkWhats } from '@/lib/regras';
 
 function normal(t) {
@@ -23,8 +24,8 @@ export function Vitrine({ iniciais }) {
     <section id="estoque" className="secao wrap" style={{ scrollMarginTop: 140 }}>
       <div className="secao-topo">
         <div>
-          <h2>{s.categoria || 'Em estoque agora'}</h2>
-          <span style={{ fontSize: 14, color: '#555' }}>
+          <h2>{s.categoria || 'Nossa coleção'}</h2>
+          <span style={{ fontSize: 14, color: 'var(--cinza)' }}>
             {lista.length} {lista.length === 1 ? 'modelo' : 'modelos'} · quantidades direto do estoque. Pagou, a peça sai do estoque na hora.
           </span>
         </div>
@@ -39,8 +40,8 @@ export function Vitrine({ iniciais }) {
         </div>
       ) : (
         <div className="grade">
-          {lista.map((p) => (
-            <Card key={p.id} p={p} />
+          {lista.map((p, i) => (
+            <Card key={p.id} p={p} indice={i} />
           ))}
         </div>
       )}
@@ -58,29 +59,28 @@ export function Restam({ n, grande }) {
   );
 }
 
-export function FotoOuMarca({ src, alt }) {
-  if (src) return <img src={src} alt={alt} loading="lazy" />;
+// Foto da peça sempre dentro da moldura Luís XV (vale para todas as peças, inclusive as novas).
+export function FotoOuMarca({ src, alt, prioridade, children }) {
   return (
-    <div className="sem-foto">
-      <img src="/logo.svg" alt="" />
-      Foto em breve
-    </div>
+    <MolduraFoto src={src} alt={alt} prioridade={prioridade}>
+      {children}
+    </MolduraFoto>
   );
 }
 
-function Card({ p }) {
+function Card({ p, indice }) {
   const s = useSacola();
   const [qtd, setQtd] = useState(1);
   const naSacola = s.itens[p.id] || 0;
   const livre = p.disponivel - naSacola;
   return (
     <div className="card">
-      <Link href={`/produto/${p.id}`} className="card-foto">
-        <FotoOuMarca src={p.fotos[0]} alt={p.nome} />
-        <span className="selo">{p.disponivel} em estoque</span>
-        {p.video && <span className="selo selo-video">▶ Vídeo</span>}
+      <Link href={`/produto/${p.id}`} className="card-foto" aria-label={p.nome}>
+        <FotoOuMarca src={p.fotos[0]} alt={p.nome} prioridade={indice < 4}>
+          {p.video && <span className="selo selo-video">▶ Vídeo</span>}
+        </FotoOuMarca>
       </Link>
-      <div>
+      <div className="card-info">
         <Link href={`/produto/${p.id}`} className="card-nome">{p.nome}</Link>
         {subtitulo(p) && <div className="card-sub">{subtitulo(p)}</div>}
       </div>
@@ -100,7 +100,7 @@ function Card({ p }) {
           {livre <= 0 ? 'Tudo na sacola' : 'Adicionar'}
         </button>
       </div>
-      {naSacola > 0 && <span style={{ fontSize: 13, color: '#1c6b3a', fontWeight: 600 }}>{naSacola} na sacola</span>}
+      {naSacola > 0 && <span className="na-sacola">{naSacola} na sacola</span>}
     </div>
   );
 }

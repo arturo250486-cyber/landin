@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 500">
+<!-- Moldura francesa estilo Luis XV, proporcao 4:5. O centro (x 38-362, y 38-462) e transparente: a foto aparece por tras. -->
+<defs>
+  <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6e4f1c"/><stop offset=".1" stop-color="#e9d08a"/><stop offset=".24" stop-color="#a9843c"/>
+    <stop offset=".4" stop-color="#f6e6ae"/><stop offset=".56" stop-color="#b48d43"/><stop offset=".72" stop-color="#ecd592"/>
+    <stop offset=".88" stop-color="#8f6c2c"/><stop offset="1" stop-color="#d9bc72"/>
+  </linearGradient>
+  <linearGradient id="relevo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbf0c4"/><stop offset=".45" stop-color="#d4b26a"/><stop offset="1" stop-color="#7a5a24"/>
+  </linearGradient>
+  <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#2a1806" flood-opacity=".65"/>
+  </filter>
+  <g id="canto" filter="url(#sombra)"><g transform="scale(.9)">
+    <!-- folhagens entalhadas ao longo das bordas -->
+    <path fill="url(#relevo)" stroke="#5c4014" stroke-width=".8" d="M60 9C78 3 100 7 122 17C104 17 90 19 77 26C80 18 71 12 60 9Z"/>
+    <path fill="url(#relevo)" stroke="#5c4014" stroke-width=".8" d="M9 60C3 78 7 100 17 122C17 104 19 90 26 77C18 80 12 71 9 60Z"/>
+    <path fill="none" stroke="#5c4014" stroke-width=".7" d="M68 13C84 11 98 13 112 17M13 68C11 84 13 98 17 112"/>
+    <!-- volutas em C -->
+    <path fill="none" stroke="#4a3210" stroke-width="6.4" stroke-linecap="round" d="M10 44C10 22 22 10 44 10C62 10 74 16 84 26C76 23 68 23 62 27C67 19 59 14 51 17C43 21 46 31 53 30"/>
+    <path fill="none" stroke="url(#relevo)" stroke-width="4" stroke-linecap="round" d="M10 44C10 22 22 10 44 10C62 10 74 16 84 26C76 23 68 23 62 27C67 19 59 14 51 17C43 21 46 31 53 30"/>
+    <path fill="none" stroke="#4a3210" stroke-width="6.4" stroke-linecap="round" d="M44 10C22 10 10 22 10 44C10 62 16 74 26 84C23 76 23 68 27 62C19 67 14 59 17 51C21 43 31 46 30 53"/>
+    <path fill="none" stroke="url(#relevo)" stroke-width="4" stroke-linecap="round" d="M44 10C22 10 10 22 10 44C10 62 16 74 26 84C23 76 23 68 27 62C19 67 14 59 17 51C21 43 31 46 30 53"/>
+    <!-- concha no canto -->
+    <path fill="url(#relevo)" stroke="#4a3210" stroke-width="1" d="M19 19C33 15 49 22 53 37C55 46 48 53 39 52C24 49 15 33 19 19Z"/>
+    <path fill="none" stroke="#5c4014" stroke-width=".9" stroke-linecap="round" d="M21 21L51 33M21 21L52 43M21 21L45 51M21 21L35 51M21 21L27 46"/>
+    <circle cx="21" cy="21" r="4.2" fill="url(#ouro)" stroke="#4a3210" stroke-width=".9"/>
+    <circle cx="57" cy="33" r="2.6" fill="#f3dea0" stroke="#4a3210" stroke-width=".7"/>
+    <circle cx="33" cy="57" r="2.6" fill="#f3dea0" stroke="#4a3210" stroke-width=".7"/>
+  </g></g>
+  <g id="concha" filter="url(#sombra)"><g transform="translate(200 0) scale(.84) translate(-200 0)">
+    <path fill="none" stroke="#4a3210" stroke-width="5" stroke-linecap="round" d="M170 20C154 10 140 15 138 24C136 31 145 33 147 27M230 20C246 10 260 15 262 24C264 31 255 33 253 27"/>
+    <path fill="none" stroke="url(#relevo)" stroke-width="3" stroke-linecap="round" d="M170 20C154 10 140 15 138 24C136 31 145 33 147 27M230 20C246 10 260 15 262 24C264 31 255 33 253 27"/>
+    <path fill="url(#relevo)" stroke="#5c4014" stroke-width=".8" d="M136 22C124 14 110 15 96 21C108 22 118 25 126 31C126 25 130 23 136 22ZM264 22C276 14 290 15 304 21C292 22 282 25 274 31C274 25 270 23 264 22Z"/>
+    <path fill="url(#relevo)" stroke="#4a3210" stroke-width="1" d="M200 47C184 43 169 31 169 17C169 9 177 5 185 9C189 5 196 3 200 7C204 3 211 5 215 9C223 5 231 9 231 17C231 31 216 43 200 47Z"/>
+    <path fill="none" stroke="#5c4014" stroke-width=".9" stroke-linecap="round" d="M200 45L174 15M200 45L186 9M200 45V8M200 45L214 9M200 45L226 15"/>
+    <circle cx="200" cy="45" r="3.4" fill="url(#ouro)" stroke="#4a3210" stroke-width=".8"/>
+  </g></g>
+  <g id="folha" filter="url(#sombra)">
+    <path fill="url(#relevo)" stroke="#4a3210" stroke-width=".9" d="M19 212C31 228 31 272 19 288C7 272 7 228 19 212Z"/>
+    <path fill="none" stroke="#5c4014" stroke-width=".8" d="M19 218V282M19 236L12 228M19 236L26 228M19 254L11 246M19 254L27 246M19 272L12 264M19 272L26 264"/>
+    <circle cx="19" cy="206" r="2.6" fill="#f3dea0" stroke="#4a3210" stroke-width=".7"/>
+    <circle cx="19" cy="294" r="2.6" fill="#f3dea0" stroke="#4a3210" stroke-width=".7"/>
+  </g>
+</defs>
+<!-- faixa da moldura com centro vazado -->
+<path fill="url(#ouro)" fill-rule="evenodd" d="M1 1H399V499H1Z M38 38V462H362V38Z"/>
+<rect x="6.5" y="6.5" width="387" height="487" fill="none" stroke="#5a3d12" stroke-width="1.3" opacity=".75"/>
+<rect x="11" y="11" width="378" height="478" fill="none" stroke="#fff4cf" stroke-width="1" opacity=".7"/>
+<!-- fio de perolas -->
+<rect x="20" y="20" width="360" height="460" fill="none" stroke="#5c4014" stroke-width="4.8" stroke-linecap="round" stroke-dasharray="0 7.5"/>
+<rect x="20" y="20" width="360" height="460" fill="none" stroke="#f7e7b0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0 7.5"/>
+<rect x="29" y="29" width="342" height="442" fill="none" stroke="#7a5a24" stroke-width="1.4"/>
+<!-- lábio interno -->
+<rect x="35.5" y="35.5" width="329" height="429" fill="none" stroke="#3b2608" stroke-width="3"/>
+<rect x="37.6" y="37.6" width="324.8" height="424.8" fill="none" stroke="#f3dea0" stroke-width=".9"/>
+<use xlink:href="#canto"/>
+<use xlink:href="#canto" transform="translate(400 0) scale(-1 1)"/>
+<use xlink:href="#canto" transform="translate(0 500) scale(1 -1)"/>
+<use xlink:href="#canto" transform="translate(400 500) scale(-1 -1)"/>
+<use xlink:href="#concha"/>
+<use xlink:href="#concha" transform="translate(0 500) scale(1 -1)"/>
+<use xlink:href="#folha"/>
+<use xlink:href="#folha" transform="translate(400 0) scale(-1 1)"/>
+</svg>
