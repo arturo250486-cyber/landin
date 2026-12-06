@@ -85,7 +85,7 @@ export function Galeria({ fotos = [], video = '', alt = '', prioridade = false, 
             <button className="seta seta-dir" onClick={(e) => ir(atual + 1, e)} aria-label="Próxima">›</button>
           )}
         </span>
-        <img className="moldura-svg" src="/moldura-luis-xv.svg" alt="" aria-hidden="true" />
+        <img className="moldura-svg" src="/moldura-quadro.webp" alt="" aria-hidden="true" />
       </span>
       {varias && (
         <div className="pontos">

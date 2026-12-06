@@ -140,9 +140,9 @@ input.busca { background: #fff; color: var(--tinta); border-color: #d8cbbb; outl
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .card-foto { display: block; text-decoration: none; }
 
-/* Moldura Luís XV: SVG por cima, foto no centro vazado (proporção 4:5). */
+/* Moldura de ouro (imagem com centro vazado, proporção 4:5) por cima da foto. */
 .moldura { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; filter: drop-shadow(0 10px 14px rgba(37,21,27,.28)); }
-.moldura-tela { position: absolute; left: 9.5%; right: 9.5%; top: 7.6%; bottom: 7.6%; overflow: hidden; background: #ece2d4; }
+.moldura-tela { position: absolute; left: 11.9%; right: 12%; top: 9.7%; bottom: 9.3%; overflow: hidden; background: #ece2d4; }
 .moldura-tela picture { display: contents; }
 .moldura-tela img, .moldura-tela video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .moldura-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }

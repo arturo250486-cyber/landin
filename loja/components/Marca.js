@@ -33,7 +33,7 @@ export function Foto({ src, alt = '', prioridade = false }) {
   );
 }
 
-// Foto do produto dentro da moldura Luís XV (proporção 4:5, centro transparente).
+// Foto do produto dentro da moldura de ouro (proporção 4:5, centro transparente).
 export function MolduraFoto({ src, alt = '', prioridade = false, children }) {
   return (
     <span className="moldura">
@@ -48,7 +48,7 @@ export function MolduraFoto({ src, alt = '', prioridade = false, children }) {
         )}
         {children}
       </span>
-      <img className="moldura-svg" src="/moldura-luis-xv.svg" alt="" aria-hidden="true" />
+      <img className="moldura-svg" src="/moldura-quadro.webp" alt="" aria-hidden="true" />
     </span>
   );
 }
