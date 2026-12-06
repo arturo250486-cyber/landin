@@ -41,10 +41,10 @@ h1, h2, h3, .marca, .titulo { font-family: 'Cinzel', Georgia, serif; font-weight
 .cabecalho::after { content: ''; display: block; height: 3px; background: var(--borda-ouro); }
 .cab-linha { display: flex; align-items: center; gap: 14px 24px; padding: 12px 0; }
 .logo { display: flex; align-items: center; text-decoration: none; color: var(--ouro); flex-shrink: 0; }
-.medalhao { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ouro); background: radial-gradient(circle at 50% 35%, #6a1a3a, var(--vinho-escuro)); box-shadow: 0 0 0 1.5px var(--ouro), 0 0 0 4px var(--vinho), 0 0 0 5px rgba(200,164,93,.6); flex-shrink: 0; }
+.medalhao { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--ouro); background: radial-gradient(circle at 50% 35%, #6a1a3a, var(--vinho-escuro)); box-shadow: 0 0 0 1.5px var(--ouro), 0 0 0 4px var(--vinho), 0 0 0 5px rgba(200,164,93,.6); flex-shrink: 0; }
 .logomarca { display: inline-flex; align-items: center; gap: 14px; }
 .logomarca-nome { display: flex; flex-direction: column; line-height: 1; }
-.logomarca-nome strong { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 25px; letter-spacing: .06em; color: var(--ouro); text-transform: uppercase; background: linear-gradient(180deg, #f3e2a9, #c8a45d 55%, #a6823c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.logomarca-nome strong { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 28px; letter-spacing: .06em; color: var(--ouro); text-transform: uppercase; background: linear-gradient(180deg, #f3e2a9, #c8a45d 55%, #a6823c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .logomarca-nome small { font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--creme); margin-top: 6px; }
 .menu { display: flex; gap: 4px 26px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .menu a { text-decoration: none; color: var(--creme); padding: 10px 0; border-bottom: 1px solid transparent; }
@@ -296,7 +296,7 @@ input.busca { background: #fff; color: var(--tinta); border-color: #d8cbbb; outl
   .cabecalho { position: relative; }
   .cab-linha { padding: 10px 0; gap: 10px; }
   .logomarca { gap: 10px; }
-  .logomarca-nome strong { font-size: 19px; }
+  .logomarca-nome strong { font-size: 21px; }
   .logomarca-nome small { font-size: 8.5px; letter-spacing: .24em; }
   .cab-acoes .link-whats, .cab-acoes .btn-sacola { display: none; }
   .cats { gap: 6px 18px; }

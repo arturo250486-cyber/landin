@@ -1,37 +1,19 @@
 // Peças visuais da identidade "Escobar Royale": logomarca, moldura Luís XV e ícones dourados.
 // Sem hooks: funcionam em páginas do servidor e em componentes do cliente.
 
-// Rosto estilizado do bull terrier (o Rodolfo), em traço. A cor vem de "currentColor".
-export function RostoBull({ size = 56, className = '' }) {
-  return (
-    <svg className={className} width={size} height={size} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M36 22C32 15 31 8 33 2C40 5 45 10 47 16" />
-      <path d="M64 22C68 15 69 8 67 2C60 5 55 10 53 16" />
-      <path d="M35.5 8C36.5 12 38 15 40 18M64.5 8C63.5 12 62 15 60 18" strokeWidth="1.5" />
-      <path d="M50 15C66 15 77 26 77 42C77 54 73 63 69 72C65 82 58 93 50 93C42 93 35 82 31 72C27 63 23 54 23 42C23 26 34 15 50 15Z" />
-      <path d="M47 24C46 42 45.5 56 46.5 68M53 24C54 42 54.5 56 53.5 68" strokeWidth="1.5" />
-      <path d="M33 40.5L43.5 37.5L41 43Z" fill="currentColor" strokeWidth="1.3" />
-      <path d="M67 40.5L56.5 37.5L59 43Z" fill="currentColor" strokeWidth="1.3" />
-      <path d="M42 75C42 69.5 58 69.5 58 75C58 79.5 54.5 82 50 82C45.5 82 42 79.5 42 75Z" fill="currentColor" strokeWidth="1.3" />
-      <path d="M50 82V86M45 87.5C47.5 89 52.5 89 55 87.5M31 60C33 66 36 70 40 72M69 60C67 66 64 70 60 72" strokeWidth="1.8" />
-    </svg>
-  );
-}
-
-// Medalhão dourado com o rosto do bull terrier.
+// Monograma "ME" (Modas Escobar) dourado num medalhão vinho. Usado quando a peça ainda não tem foto.
 export function Medalhao({ size = 56 }) {
   return (
-    <span className="medalhao" style={{ width: size, height: size }}>
-      <RostoBull size={Math.round(size * 0.74)} />
+    <span className="medalhao" style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }} aria-hidden="true">
+      ME
     </span>
   );
 }
 
-// Logomarca completa: medalhão + nome. "compacta" esconde a segunda linha.
-export function Logomarca({ size = 56, compacta = false }) {
+// Logomarca: só o nome da marca, em dourado.
+export function Logomarca({ compacta = false }) {
   return (
     <span className="logomarca">
-      <Medalhao size={size} />
       <span className="logomarca-nome">
         <strong>Modas Escobar</strong>
         {!compacta && <small>Confecções Escobar</small>}

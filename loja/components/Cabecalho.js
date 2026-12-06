@@ -42,7 +42,7 @@ export function Cabecalho() {
         <div className="wrap" style={{ position: 'relative' }}>
           <div className="cab-linha">
             <Link href="/" className="logo" aria-label="Modas Escobar – página inicial">
-              <Logomarca size={54} />
+              <Logomarca />
             </Link>
             <nav className={`menu${menu ? ' aberto' : ''}`} aria-label="Menu">
               <Link href="/" onClick={fechaMenu}>Início</Link>
@@ -100,7 +100,7 @@ export function Rodape() {
       <footer className="rodape" id="contato">
         <div className="wrap">
           <div>
-            <Logomarca size={52} />
+            <Logomarca />
             <p style={{ margin: '16px 0 0' }}>
               Moda feminina no atacado e varejo, direto do Brás para lojistas e revendedoras de todo o Brasil.
             </p>
